@@ -12,7 +12,7 @@ cd ~/workspace/buaa-ml-team3-ic
 
 所有路径都相对于仓库根目录。现有环境已经完成训练，通常不需要重新安装。
 
-已验证的参考环境：Python 3.11.18、PyTorch 2.7.1+cu128、torchvision 0.22.1+cu128、Transformers 4.54.1，显卡 RTX 5060 8 GB。推理使用 FP16，训练在 FP32 参数上使用 BF16 自动混合精度。
+已验证的参考环境：Python 3.11.18、PyTorch 2.7.1+cu128、torchvision 0.22.1+cu128、Transformers 4.54.1，显卡 RTX 5060 8 GB。BLIP 推理使用 FP16，冻结 CLIP 评分使用 FP32。训练在 FP32 参数上使用 BF16 自动混合精度。
 
 需要新环境时：
 
