@@ -1,6 +1,22 @@
-# Local datasets and environment
+# Version the images, annotations and sample once; archives are local.
 /data/*
 !/data/README.md
+!/data/flickr8k_dataset/
+/data/flickr8k_dataset/*
+!/data/flickr8k_dataset/data/
+!/data/flickr8k_dataset/test/
+!/data/flickr8k_dataset/sample_submission.csv
+/data/flickr8k_dataset/data/*
+!/data/flickr8k_dataset/data/captions.txt
+!/data/flickr8k_dataset/data/images/
+/data/flickr8k_dataset/data/images/*
+!/data/flickr8k_dataset/data/images/*.jpg
+/data/flickr8k_dataset/test/*
+!/data/flickr8k_dataset/test/images/
+/data/flickr8k_dataset/test/images/*
+!/data/flickr8k_dataset/test/images/*.jpg
+
+# Local environment
 __pycache__/
 *.py[cod]
 .venv/
@@ -26,3 +42,11 @@ __pycache__/
 !/runs/**/learning_curves*.png
 /runs/blip_strategy_review/
 /runs/reproduce_*/
+
+# Superseded exports retained locally; current pipeline inputs stay tracked.
+/runs/fixed_caption/submission.csv
+/runs/blip_base/submission.csv
+/runs/blip_last2/submission.csv
+/runs/blip_last2_beam3/submission.csv
+/runs/blip_last2_beam3_lp0/submission.csv
+/runs/blip_steps_b/learning_curves_ab.png

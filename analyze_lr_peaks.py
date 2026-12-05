@@ -11,10 +11,10 @@ import numpy as np
 from sacrebleu.metrics import BLEU
 
 from blip_baseline import read_inputs
+from fixed_caption import ARCHIVE
 from step_validation import has_repeated_fourgram
 
 STEPS = tuple(range(0, 501, 50))
-ARCHIVE = Path("data/buaa-ml-2026-fall-team3-ic.zip")
 A = Path("runs/blip_steps_a")
 B = Path("runs/blip_steps_b")
 BOOTSTRAP_SEED = 42

@@ -17,9 +17,9 @@ from sacrebleu.metrics import BLEU
 from transformers import BlipForConditionalGeneration, BlipProcessor
 
 from blip_baseline import MODEL, MAX_NEW_TOKENS, generate_captions, read_inputs, write_predictions
-from fixed_caption import ROOT, SEED, read_table
+from fixed_caption import ARCHIVE, ROOT, SEED, read_table
 
-ZIP = Path("data/buaa-ml-2026-fall-team3-ic.zip")
+ZIP = ARCHIVE
 MICROBATCH = 2
 ACCUMULATION = 4
 LEARNING_RATE = 1e-5

@@ -1,4 +1,4 @@
-"""Fixed-caption baseline for the official BUAA team 3 Kaggle archive."""
+"""Fixed-caption baseline for the image-caption dataset."""
 
 import argparse
 import csv
@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 from sacrebleu.metrics import BLEU
 
+ARCHIVE = Path("data/image_captioning.zip")
 ROOT = "flickr8k_dataset"
 SEED = 42
 

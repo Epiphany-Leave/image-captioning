@@ -2,12 +2,12 @@
 
 ## 1. 已有 WSL 环境
 
-在 WSL 终端中运行：
+先将仓库克隆到工作目录，再在 WSL 终端中运行：
 
 ```bash
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate gigaworld-policy
-cd ~/workspace/buaa-ml-team3-ic
+cd image-captioning
 ```
 
 所有路径都相对于仓库根目录。现有环境已经完成训练，通常不需要重新安装。
@@ -25,9 +25,15 @@ python -m pip install -r requirements.txt
 
 `requirements.txt` 记录实测的直接依赖版本。安装后用 `python -c "import torch; print(torch.cuda.is_available())"` 确认 CUDA 可用。
 
-## 2. 准备官方数据
+## 2. 准备数据
 
-按 [data/README.md](../data/README.md) 保存和解压 ZIP。
+图片、标注和提交样例已经包含在仓库中。按 [data/README.md](../data/README.md) 在仓库根目录生成一次本地输入包：
+
+```bash
+python -m zipfile -c data/image_captioning.zip data/flickr8k_dataset
+```
+
+已有该 ZIP 时直接使用。打包的目录必须保留 `flickr8k_dataset/` 顶层；训练也需要其中的解压图片。
 
 仓库带有固定 `runs/fixed_caption/split.csv` 和小型历史结果。划分是按图片进行的，每张图的 5 条描述都进入同一个集合。延续实验时保持这份划分。
 
@@ -36,9 +42,12 @@ python -m pip install -r requirements.txt
 这些命令只处理保存的预测文字，不加载模型权重，不需要 GPU：
 
 ```bash
-python fixed_caption.py data/buaa-ml-2026-fall-team3-ic.zip --out runs/reproduce_fixed
+python fixed_caption.py data/image_captioning.zip --out runs/reproduce_fixed
 python validate_output_format.py --out runs/reproduce_format
 python submit_adjacent_merged.py --out runs/reproduce_submission
+cmp runs/reproduce_fixed/split.csv runs/fixed_caption/split.csv
+cmp runs/reproduce_format/metrics.json runs/output_format_comparison/metrics.json
+cmp runs/reproduce_submission/submission.csv runs/blip_rerank_a200_no_repeat3/test_adjacent_merged/submission.csv
 ```
 
 预期：
@@ -67,8 +76,8 @@ PY
 BLIP-base 直接生成的入口：
 
 ```bash
-python blip_baseline.py data/buaa-ml-2026-fall-team3-ic.zip --preview
-python blip_baseline.py data/buaa-ml-2026-fall-team3-ic.zip --out runs/reproduce_blip_base
+python blip_baseline.py data/image_captioning.zip --preview
+python blip_baseline.py data/image_captioning.zip --out runs/reproduce_blip_base
 ```
 
 这个早期脚本通过模型仓库默认版本加载，并将实际版本写入输出指标。历史微调流程使用已保存 `runs/blip_base/metrics.json` 中的明确 revision。复现历史训练时保留这个文件。
@@ -176,6 +185,6 @@ PY
 
 ## 文件保存范围与限制
 
-Git 保存代码、固定划分、小型指标、生成文字和纯曲线图。官方 ZIP、原始图片与标注、模型 checkpoint、缓存和本机配置留在本地。因此 GitHub 备份不包含训练权重，A200 的 `decoder_last2.pt` 需要单独备份或重新训练。
+Git 保存代码、一份解压数据、固定划分、小型指标、生成文字和纯曲线图。重复 ZIP、模型 checkpoint、缓存和本机配置留在本地。因此 GitHub 备份不包含训练权重，A200 的 `decoder_last2.pt` 需要单独备份或重新训练。
 
-本次建库验证了 CPU 复算和最终 CSV 合并；没有重跑完整 GPU 训练，也没有在全新 Conda 环境安装所有依赖。实际显存和生成结果以使用的软硬件为准。官方 BLEU 实现尚未与本地逐项对齐，详见 [实验解释](EXPERIMENTS.md#解释范围)。
+本次建库验证了 CPU 复算和最终 CSV 合并；没有重跑完整 GPU 训练，也没有在全新 Conda 环境安装所有依赖。实际显存和生成结果以使用的软硬件为准。本地比较范围详见 [实验解释](EXPERIMENTS.md#解释范围)。
