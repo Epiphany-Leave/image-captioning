@@ -16,7 +16,6 @@
 | 自动补全 | `validate_word_completion.py`、`validate_clip_completion.py` | 候选从哪里来，BLIP 与 CLIP 如何选句？ |
 | 格式对照 | `validate_output_format.py` | 大小写和标点各自影响多少分？ |
 | 测试集输出 | `submit_rerank_a200.py` → `submit_no_repeat_fallback.py` → `submit_adjacent_merged.py` | 怎样复现当前提交流程？ |
-| 早期提交版本 | `submit_blip_beam3.py` | 单一解码策略怎样直接生成提交？ |
 
 ## 三个容易混淆的概念
 

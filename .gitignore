@@ -50,3 +50,9 @@ __pycache__/
 /runs/blip_last2_beam3/submission.csv
 /runs/blip_last2_beam3_lp0/submission.csv
 /runs/blip_steps_b/learning_curves_ab.png
+
+# Superseded script, duplicate captions and plots retained locally.
+/submit_blip_beam3.py
+/runs/blip_last2/validation_predictions.csv
+/runs/blip_steps_b/peak_comparison.json
+/runs/blip_steps_a/learning_curves.png
