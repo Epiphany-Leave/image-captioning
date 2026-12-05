@@ -1,0 +1,30 @@
+{
+  "model": "Salesforce/blip-image-captioning-base",
+  "revision": "82a37760796d32b1411fe092ab5d4e227313294b",
+  "training_seed": 42,
+  "checkpoint": "runs/blip_steps_a/step_200/decoder_last2.pt",
+  "decoder_dtype": "torch.float16",
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "split": "runs/fixed_caption/split.csv",
+  "source": "runs/blip_rerank_a200_no_repeat3/validation_comparison.csv",
+  "training_images": 2000,
+  "training_captions": 10000,
+  "validation_images": 500,
+  "minimum_word_length": 3,
+  "minimum_completion_document_frequency": 3,
+  "text_batch_size": 8,
+  "selection": "Choose the maximum mean log probability with the real image, with the original first on ties. Accept it only if its summed log probability also strictly improves.",
+  "baseline_reproduced": true,
+  "bleu_signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "bleu_4": {
+    "fallback_only": 27.483188002692355,
+    "before": 27.504313457932774,
+    "after": 27.504313457932774
+  },
+  "delta_bleu_4": 0.0,
+  "changed_captions": 0,
+  "decisions": {
+    "original_best_mean_logp": 1,
+    "no_training_prefix_extension": 1
+  }
+}

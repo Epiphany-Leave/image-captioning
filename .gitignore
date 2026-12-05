@@ -1,0 +1,28 @@
+# Local datasets and environment
+/data/*
+!/data/README.md
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+.env
+.env.*
+.vscode/
+.idea/
+
+# Model checkpoints and downloaded archives
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.zip
+
+# Keep small experiment evidence; exclude source photos and discussion records.
+/runs/**/*
+!/runs/**/
+!/runs/**/*.csv
+!/runs/**/*.json
+!/runs/**/learning_curves*.png
+/runs/blip_strategy_review/
+/runs/reproduce_*/

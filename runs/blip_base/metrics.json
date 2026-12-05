@@ -1,0 +1,14 @@
+{
+  "model": "Salesforce/blip-image-captioning-base",
+  "model_revision": "82a37760796d32b1411fe092ab5d4e227313294b",
+  "validation_images": 500,
+  "fixed_caption_bleu_4": 5.177265993682476,
+  "local_bleu_4": 18.490333666810727,
+  "delta_bleu_4": 13.313067673128252,
+  "bleu_signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "batch_size": 2,
+  "num_beams": 1,
+  "max_new_tokens": 32,
+  "peak_allocated_mib": 547.8,
+  "submission_rows": 500
+}

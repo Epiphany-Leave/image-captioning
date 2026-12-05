@@ -1,0 +1,10 @@
+{
+  "seed": 42,
+  "train_images": 2000,
+  "validation_images": 500,
+  "fixed_caption": "Two dogs play in the grass.",
+  "training_occurrences": 3,
+  "local_bleu_4": 5.177265993682476,
+  "bleu_signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "submission_rows": 500
+}

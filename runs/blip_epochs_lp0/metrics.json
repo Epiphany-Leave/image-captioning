@@ -1,0 +1,69 @@
+{
+  "model": "Salesforce/blip-image-captioning-base",
+  "revision": "82a37760796d32b1411fe092ab5d4e227313294b",
+  "seed": 42,
+  "trainable_decoder_blocks_zero_based": [
+    10,
+    11
+  ],
+  "learning_rate": 1e-05,
+  "microbatch": 2,
+  "gradient_accumulation": 4,
+  "num_beams": 3,
+  "length_penalty": 0.0,
+  "max_new_tokens": 32,
+  "validation_images": 500,
+  "bleu_signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "historical_epoch_1_bleu_4": 27.28125526046211,
+  "best_epoch": 1,
+  "epochs": [
+    {
+      "epoch": 1,
+      "images": 2000,
+      "mean_loss": 2.927111160516739,
+      "bleu_4": 27.28125526046211,
+      "delta_vs_historical_epoch_1": 0.0,
+      "mean_caption_tokens": 9.65,
+      "brevity_penalty": 0.968988446117726,
+      "ngram_precisions": [
+        69.69948186528498,
+        39.35260115606936,
+        21.516339869281047,
+        10.646616541353383
+      ],
+      "checkpoint": "runs/blip_epochs_lp0/epoch_1/decoder_last2.pt"
+    },
+    {
+      "epoch": 2,
+      "images": 2000,
+      "mean_loss": 2.722938488483429,
+      "bleu_4": 23.499488838566624,
+      "delta_vs_historical_epoch_1": -3.7817664218954867,
+      "mean_caption_tokens": 13.346,
+      "brevity_penalty": 1.0,
+      "ngram_precisions": [
+        59.05889405065188,
+        32.72314919812085,
+        17.59210294376873,
+        8.969650106321284
+      ],
+      "checkpoint": "runs/blip_epochs_lp0/epoch_2/decoder_last2.pt"
+    },
+    {
+      "epoch": 3,
+      "images": 2000,
+      "mean_loss": 2.6414890372753144,
+      "bleu_4": 23.7591449010052,
+      "delta_vs_historical_epoch_1": -3.52211035945691,
+      "mean_caption_tokens": 13.45,
+      "brevity_penalty": 1.0,
+      "ngram_precisions": [
+        59.910780669144984,
+        33.558232931726906,
+        17.88646288209607,
+        8.861244019138756
+      ],
+      "checkpoint": "runs/blip_epochs_lp0/epoch_3/decoder_last2.pt"
+    }
+  ]
+}

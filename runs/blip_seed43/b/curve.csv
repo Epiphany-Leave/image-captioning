@@ -1,0 +1,2 @@
+step,train_loss,bleu_4,mean_caption_tokens,repeated_captions
+500,2.7851382648944853,25.78836696115618,9.484,9

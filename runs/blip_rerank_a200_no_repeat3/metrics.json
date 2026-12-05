@@ -1,0 +1,41 @@
+{
+  "validation_images": 500,
+  "bleu_signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "repeat_definition": "A whitespace-delimited word trigram occurs twice within one caption.",
+  "methods": {
+    "current": {
+      "bleu_4": 27.361167916713278,
+      "word_trigram_repeat_captions": 4,
+      "changed_from_current": 0
+    },
+    "blocked": {
+      "bleu_4": 27.535891168252373,
+      "word_trigram_repeat_captions": 0,
+      "changed_from_current": 9,
+      "delta_vs_current": 0.17472325153909551,
+      "paired_95_interval": [
+        -0.0234201673949804,
+        0.4391610166832815
+      ]
+    },
+    "fallback_only": {
+      "bleu_4": 27.483188002692355,
+      "word_trigram_repeat_captions": 0,
+      "changed_from_current": 4,
+      "delta_vs_current": 0.12202008597907721,
+      "paired_95_interval": [
+        -0.011450035957226757,
+        0.3516654336935331
+      ]
+    }
+  },
+  "changed_among_originally_clean": 5,
+  "cleaned_among_originally_repeated": 4,
+  "new_word_trigram_repeats_by_source": {
+    "default": 0,
+    "greedy": 0,
+    "beam3_lp1": 0
+  },
+  "paired_bootstrap_draws": 10000,
+  "bootstrap_seed": 42
+}

@@ -1,0 +1,82 @@
+{
+  "model": "Salesforce/blip-image-captioning-base",
+  "revision": "82a37760796d32b1411fe092ab5d4e227313294b",
+  "checkpoint": "runs/blip_last2/decoder_last2.pt",
+  "num_beams": 3,
+  "batch_size": 2,
+  "max_new_tokens": 32,
+  "validation_images": 500,
+  "bleu_signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "results": [
+    {
+      "length_penalty": 1.0,
+      "bleu_4": 25.266956829041202,
+      "delta_bleu_4": 0.0,
+      "mean_caption_tokens": 11.54,
+      "brevity_penalty": 1.0,
+      "ngram_precisions": [
+        63.83015597920277,
+        35.502846299810244,
+        19.056603773584907,
+        9.437939110070257
+      ],
+      "changed_captions": 0
+    },
+    {
+      "length_penalty": 0.0,
+      "bleu_4": 27.28125526046211,
+      "delta_bleu_4": 2.014298431420908,
+      "mean_caption_tokens": 9.65,
+      "brevity_penalty": 0.968988446117726,
+      "ngram_precisions": [
+        69.69948186528498,
+        39.35260115606936,
+        21.516339869281047,
+        10.646616541353383
+      ],
+      "changed_captions": 223
+    },
+    {
+      "length_penalty": 0.5,
+      "bleu_4": 27.136476031517137,
+      "delta_bleu_4": 1.869519202475935,
+      "mean_caption_tokens": 9.846,
+      "brevity_penalty": 0.9755229066730383,
+      "ngram_precisions": [
+        69.0838919358115,
+        39.09111462808049,
+        21.259240377262298,
+        10.429447852760736
+      ],
+      "changed_captions": 181
+    },
+    {
+      "length_penalty": 1.5,
+      "bleu_4": 20.873525746198048,
+      "delta_bleu_4": -4.393431082843154,
+      "mean_caption_tokens": 15.348,
+      "brevity_penalty": 1.0,
+      "ngram_precisions": [
+        55.29059160802711,
+        29.98327293002509,
+        15.403056637698532,
+        7.434402332361516
+      ],
+      "changed_captions": 269
+    },
+    {
+      "length_penalty": 2.0,
+      "bleu_4": 19.0409270498148,
+      "delta_bleu_4": -6.226029779226401,
+      "mean_caption_tokens": 17.068,
+      "brevity_penalty": 1.0,
+      "ngram_precisions": [
+        51.945160534333255,
+        27.757032611401545,
+        13.910273427130342,
+        6.553881148706283
+      ],
+      "changed_captions": 358
+    }
+  ]
+}

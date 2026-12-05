@@ -1,0 +1,179 @@
+{
+  "validation_images": 500,
+  "identical_step_0_captions": 500,
+  "step_0_bleu_4": 15.096707566357,
+  "bleu_signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "learning_rates": {
+    "a": 1e-05,
+    "b": 5e-06
+  },
+  "training_seed": 42,
+  "bootstrap_seed": 42,
+  "bootstrap_draws": 10000,
+  "peak_comparison": {
+    "a": {
+      "step": 200,
+      "bleu_4": 27.298389143075262,
+      "train_loss": 2.8371771800518037,
+      "mean_caption_tokens": 8.728,
+      "repeated_captions": 7
+    },
+    "b": {
+      "step": 500,
+      "bleu_4": 27.282846750441887,
+      "train_loss": 2.815818793773651,
+      "mean_caption_tokens": 9.718,
+      "repeated_captions": 8
+    },
+    "delta_b_minus_a": -0.015542392633374646,
+    "fixed_checkpoint_percentile_95_interval": [
+      -1.380760474445491,
+      1.3314322927325555
+    ],
+    "simultaneous_95_interval": [
+      -3.3439502932537706,
+      3.3128655079870213
+    ]
+  },
+  "peak_step_difference_b_minus_a": 300,
+  "same_step_comparisons": [
+    {
+      "a": {
+        "step": 200,
+        "bleu_4": 27.298389143075262,
+        "train_loss": 2.8371771800518037,
+        "mean_caption_tokens": 8.728,
+        "repeated_captions": 7
+      },
+      "b": {
+        "step": 200,
+        "bleu_4": 24.45522322525552,
+        "train_loss": 2.949504868388176,
+        "mean_caption_tokens": 6.948,
+        "repeated_captions": 1
+      },
+      "delta_b_minus_a": -2.843165917819743,
+      "fixed_checkpoint_percentile_95_interval": [
+        -4.619463754722612,
+        -1.0839246400327942
+      ],
+      "simultaneous_95_interval": [
+        -6.171573818440139,
+        0.4852419828006531
+      ]
+    },
+    {
+      "a": {
+        "step": 500,
+        "bleu_4": 23.499488838566624,
+        "train_loss": 2.7183880084753036,
+        "mean_caption_tokens": 13.346,
+        "repeated_captions": 33
+      },
+      "b": {
+        "step": 500,
+        "bleu_4": 27.282846750441887,
+        "train_loss": 2.815818793773651,
+        "mean_caption_tokens": 9.718,
+        "repeated_captions": 8
+      },
+      "delta_b_minus_a": 3.783357911875264,
+      "fixed_checkpoint_percentile_95_interval": [
+        2.3570489391135054,
+        5.186655618479211
+      ],
+      "simultaneous_95_interval": [
+        0.4549500112548679,
+        7.11176581249566
+      ]
+    }
+  ],
+  "bootstrap_peak_timing_fractions": {
+    "b_earlier": 0.0001,
+    "same_step": 0.0011,
+    "b_later": 0.9988
+  },
+  "interpretation": [
+    "Each draw resamples 500 image IDs with replacement and scores each checkpoint against the same five references per image.",
+    "Fixed-checkpoint percentile intervals treat the selected steps as fixed and do not adjust for selecting peaks on this split.",
+    "Simultaneous intervals use the 95th percentile of the maximum absolute centered error across every A/B step pair.",
+    "Peak-timing fractions describe reselection stability on this split. Exact ties use the earliest saved step.",
+    "Intervals cover validation-image sampling variation for these training runs. Training-seed variation and test performance are unmeasured.",
+    "B's checkpoint comparisons use a separate simultaneous interval across every B step versus 500 and 750. The difference is exactly zero when both sides are the same checkpoint."
+  ],
+  "b_peak_vs_checkpoints": [
+    {
+      "checkpoint": {
+        "step": 500,
+        "bleu_4": 27.282846750441887,
+        "train_loss": 2.815818793773651,
+        "mean_caption_tokens": 9.718,
+        "repeated_captions": 8
+      },
+      "b_peak": {
+        "step": 500,
+        "bleu_4": 27.282846750441887,
+        "train_loss": 2.815818793773651,
+        "mean_caption_tokens": 9.718,
+        "repeated_captions": 8
+      },
+      "delta_peak_minus_checkpoint": 0.0,
+      "fixed_checkpoint_percentile_95_interval": [
+        0.0,
+        0.0
+      ],
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "checkpoint": {
+        "step": 750,
+        "bleu_4": 24.760385901384897,
+        "train_loss": 2.6454040759801867,
+        "mean_caption_tokens": 12.018,
+        "repeated_captions": 21
+      },
+      "b_peak": {
+        "step": 500,
+        "bleu_4": 27.282846750441887,
+        "train_loss": 2.815818793773651,
+        "mean_caption_tokens": 9.718,
+        "repeated_captions": 8
+      },
+      "delta_peak_minus_checkpoint": 2.5224608490569906,
+      "fixed_checkpoint_percentile_95_interval": [
+        1.2149823363293906,
+        3.80707856957779
+      ],
+      "simultaneous_95_interval": [
+        -0.30382309315503875,
+        5.34874479126902
+      ]
+    }
+  ],
+  "b_bootstrap_peak_fractions_by_step": {
+    "0": 0.0,
+    "50": 0.0,
+    "100": 0.0,
+    "150": 0.0,
+    "200": 0.0006,
+    "250": 0.0016,
+    "300": 0.0028,
+    "350": 0.0031,
+    "400": 0.0004,
+    "450": 0.0339,
+    "500": 0.8379,
+    "550": 0.0038,
+    "600": 0.1152,
+    "650": 0.0003,
+    "700": 0.0004,
+    "750": 0.0
+  },
+  "b_original_prefix_match": {
+    "through_step": 500,
+    "checkpoint_rows": 11,
+    "captions": 5500
+  }
+}

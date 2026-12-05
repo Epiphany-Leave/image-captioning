@@ -1,0 +1,27 @@
+{
+  "clip_model": "openai/clip-vit-base-patch32",
+  "clip_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "clip_dtype": "torch.float32",
+  "clip_frozen": true,
+  "seed": 42,
+  "blip_checkpoint": "runs/blip_steps_a/step_200/decoder_last2.pt",
+  "blip_revision": "82a37760796d32b1411fe092ab5d4e227313294b",
+  "source_candidates": "runs/blip_word_completion/candidate_details.json",
+  "validation_split": "runs/fixed_caption/split.csv",
+  "validation_images": 500,
+  "clip_scored_images": 2,
+  "clip_scored_pairs": 3,
+  "selection": "Maximum cosine similarity between normalized image and text embeddings. Original wins ties.",
+  "bleu_signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "before_bleu_4": 27.504313457932774,
+  "after_bleu_4": 27.54074428455576,
+  "delta_bleu_4": 0.036430826622986245,
+  "changed_captions": 1,
+  "changes": [
+    {
+      "image_id": "2373234213_4ebe9c4ee5.jpg",
+      "before": "a young boy is jumping on a tram",
+      "after": "a young boy is jumping on a trampoline"
+    }
+  ]
+}

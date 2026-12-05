@@ -1,0 +1,56 @@
+{
+  "model": "Salesforce/blip-image-captioning-base",
+  "revision": "82a37760796d32b1411fe092ab5d4e227313294b",
+  "seed": 42,
+  "step": 200,
+  "checkpoint": "runs/blip_steps_a/step_200/decoder_last2.pt",
+  "training_metrics": "runs/blip_steps_a/metrics.json",
+  "archive": "data/buaa-ml-2026-fall-team3-ic.zip",
+  "image_directory": "data/images",
+  "validation_split": "runs/fixed_caption/split.csv",
+  "validation_images": 500,
+  "historical_captions": "runs/blip_steps_a/validation_comparison.csv",
+  "historical_caption_field": "caption_step_200",
+  "historical_id_order_matches": true,
+  "default_exact_matches": 491,
+  "generation_dtype": "torch.float16",
+  "torch_version": "2.7.1+cu128",
+  "transformers_version": "4.54.1",
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "batch_size": 2,
+  "do_sample": false,
+  "min_new_tokens": 1,
+  "max_new_tokens": 32,
+  "sources": {
+    "default": {
+      "num_beams": 3,
+      "length_penalty": 0.0
+    },
+    "greedy": {
+      "num_beams": 1,
+      "length_penalty": 1.0
+    },
+    "beam3_lp1": {
+      "num_beams": 3,
+      "length_penalty": 1.0
+    }
+  },
+  "csv_fields": [
+    "image_id",
+    "default",
+    "greedy",
+    "beam3_lp1"
+  ],
+  "distinct_captions_per_image": {
+    "1": 65,
+    "2": 285,
+    "3": 150
+  },
+  "pairwise_differences": {
+    "default_vs_greedy": 378,
+    "default_vs_beam3_lp1": 238,
+    "greedy_vs_beam3_lp1": 404
+  },
+  "no_repeat_ngram_size": 3,
+  "verified_no_repeated_token_ngrams": true
+}

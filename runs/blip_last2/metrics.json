@@ -1,0 +1,30 @@
+{
+  "model": "Salesforce/blip-image-captioning-base",
+  "revision": "82a37760796d32b1411fe092ab5d4e227313294b",
+  "trainable_decoder_blocks_zero_based": [
+    10,
+    11
+  ],
+  "trainable_parameters": 18903552,
+  "total_parameters": 247414076,
+  "seed": 42,
+  "learning_rate": 1e-05,
+  "microbatch": 2,
+  "gradient_accumulation": 4,
+  "epochs": [
+    {
+      "epoch": 1,
+      "images": 2000,
+      "mean_loss": 2.927111160516739
+    }
+  ],
+  "training_seconds": 43.6,
+  "training_peak_allocated_mib": 1332.1,
+  "inference_peak_allocated_mib": 570.9,
+  "validation_images": 500,
+  "bleu_signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "original_blip_bleu_4": 18.490333666810727,
+  "local_bleu_4": 24.601381826051345,
+  "delta_bleu_4": 6.111048159240617,
+  "submission_rows": 500
+}

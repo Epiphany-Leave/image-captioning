@@ -1,0 +1,89 @@
+{
+  "shared_run_settings": {
+    "model": "Salesforce/blip-image-captioning-base",
+    "revision": "82a37760796d32b1411fe092ab5d4e227313294b",
+    "microbatch": 2,
+    "gradient_accumulation": 4,
+    "trainable_decoder_blocks_zero_based": [
+      10,
+      11
+    ],
+    "trainable_parameters": 18903552,
+    "total_parameters": 247414076,
+    "num_beams": 3,
+    "length_penalty": 0.0,
+    "max_new_tokens": 32,
+    "validation_images": 500,
+    "bleu_signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "loss_window_updates": 50
+  },
+  "bootstrap_seed": 42,
+  "bootstrap_draws": 10000,
+  "descriptive_tolerance_bleu_points": 1.0,
+  "comparisons": [
+    {
+      "training_seed": 42,
+      "a": {
+        "run": "runs/blip_steps_a",
+        "learning_rate": 1e-05,
+        "step": 200,
+        "bleu_4": 27.298389143075262,
+        "train_loss": 2.8371771800518037,
+        "mean_caption_tokens": 8.728,
+        "repeated_captions": 7
+      },
+      "b": {
+        "run": "runs/blip_steps_b",
+        "learning_rate": 5e-06,
+        "step": 500,
+        "bleu_4": 27.282846750441887,
+        "train_loss": 2.815818793773651,
+        "mean_caption_tokens": 9.718,
+        "repeated_captions": 8
+      },
+      "delta_a_minus_b": 0.015542392633374646,
+      "fixed_checkpoint_percentile_95_interval": [
+        -1.331432292732556,
+        1.380760474445491
+      ],
+      "point_estimate_within_tolerance": true,
+      "interval_within_tolerance": false
+    },
+    {
+      "training_seed": 43,
+      "a": {
+        "run": "runs/blip_seed43/a",
+        "learning_rate": 1e-05,
+        "step": 200,
+        "bleu_4": 26.4185787421649,
+        "train_loss": 2.7884951227903367,
+        "mean_caption_tokens": 8.366,
+        "repeated_captions": 3
+      },
+      "b": {
+        "run": "runs/blip_seed43/b",
+        "learning_rate": 5e-06,
+        "step": 500,
+        "bleu_4": 25.78836696115618,
+        "train_loss": 2.7851382648944853,
+        "mean_caption_tokens": 9.484,
+        "repeated_captions": 9
+      },
+      "delta_a_minus_b": 0.6302117810087218,
+      "fixed_checkpoint_percentile_95_interval": [
+        -0.8380424186579155,
+        2.05012834073427
+      ],
+      "point_estimate_within_tolerance": true,
+      "interval_within_tolerance": false
+    }
+  ],
+  "descriptive_mean_delta_a_minus_b": 0.3228770868210482,
+  "descriptive_delta_change_seed_43_minus_seed_42": 0.6146693883753471,
+  "interpretation": [
+    "Each bootstrap draw resamples the 500 validation images with replacement. Both checkpoints use the same draw and five references per image.",
+    "The intervals describe image-sampling uncertainty conditional on the saved checkpoints. The seed 42 endpoints were selected on this same split.",
+    "Seed 43 evaluates the previously selected endpoints on the same split.",
+    "The tolerance describes proximity on this BLEU scale. Two seeds provide a limited check of training-seed sensitivity."
+  ]
+}

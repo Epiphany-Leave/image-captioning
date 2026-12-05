@@ -1,0 +1,149 @@
+{
+  "unrelated_image_control": {
+    "raw_bleu_4": 25.42015026157736,
+    "changed_text_vs_true_image": 249
+  },
+  "validation_images": 500,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 42,
+  "unique_candidates_per_image": {
+    "1": 66,
+    "2": 279,
+    "3": 155
+  },
+  "raw": {
+    "scores": {
+      "default": {
+        "bleu_4": 27.298389143075262,
+        "brevity_penalty": 0.919763356310254,
+        "ngram_precisions": [
+          71.63153070577452,
+          41.09730848861284,
+          23.156956004756243,
+          11.38268156424581
+        ],
+        "mean_tokens": 8.728,
+        "changed_vs_default": 0,
+        "repeated_trigrams": 7
+      },
+      "dedup": {
+        "bleu_4": 27.361167916713278,
+        "brevity_penalty": 0.9108729398497628,
+        "ngram_precisions": [
+          72.41139680333565,
+          41.603353418915376,
+          23.42478142900211,
+          11.537096201632943
+        ],
+        "mean_tokens": 8.634,
+        "changed_vs_default": 3,
+        "repeated_trigrams": 4
+      },
+      "visual": {
+        "bleu_4": 26.344345871204464,
+        "brevity_penalty": 0.9431155837866485,
+        "ngram_precisions": [
+          69.73339160839161,
+          39.720314033366044,
+          21.532438478747203,
+          10.208062418725618
+        ],
+        "mean_tokens": 9.152,
+        "changed_vs_default": 192,
+        "repeated_trigrams": 5
+      }
+    },
+    "comparisons": {
+      "dedup_minus_default": {
+        "delta_bleu_4": 0.06277877363801565,
+        "paired_95_interval": [
+          0.0,
+          0.16957284348359009
+        ]
+      },
+      "visual_minus_default": {
+        "delta_bleu_4": -0.9540432718707983,
+        "paired_95_interval": [
+          -2.2436970691200178,
+          0.2994699201833576
+        ]
+      },
+      "visual_minus_dedup": {
+        "delta_bleu_4": -1.016822045508814,
+        "paired_95_interval": [
+          -2.307110955733115,
+          0.24030537666764606
+        ]
+      }
+    },
+    "signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+  },
+  "capitalized_and_punctuated": {
+    "scores": {
+      "default": {
+        "bleu_4": 34.79426830503641,
+        "brevity_penalty": 0.9796506891243033,
+        "ngram_precisions": [
+          77.5904605263158,
+          46.677360219981665,
+          28.26086956521739,
+          15.546967895362663
+        ],
+        "mean_tokens": 9.728,
+        "changed_vs_default": 0,
+        "repeated_trigrams": 7
+      },
+      "dedup": {
+        "bleu_4": 34.85125625902801,
+        "brevity_penalty": 0.9715562278124039,
+        "ngram_precisions": [
+          78.30599958480381,
+          47.18554551772064,
+          28.530259365994237,
+          15.706964124208623
+        ],
+        "mean_tokens": 9.634,
+        "changed_vs_default": 3,
+        "repeated_trigrams": 4
+      },
+      "visual": {
+        "bleu_4": 33.528136744437795,
+        "brevity_penalty": 0.997835285703069,
+        "ngram_precisions": [
+          76.39873916469661,
+          45.1486013986014,
+          26.324828263002946,
+          14.038031319910514
+        ],
+        "mean_tokens": 10.152,
+        "changed_vs_default": 192,
+        "repeated_trigrams": 5
+      }
+    },
+    "comparisons": {
+      "dedup_minus_default": {
+        "delta_bleu_4": 0.056987953991601614,
+        "paired_95_interval": [
+          -0.008489877746124285,
+          0.18966489377355425
+        ]
+      },
+      "visual_minus_default": {
+        "delta_bleu_4": -1.266131560598616,
+        "paired_95_interval": [
+          -2.7128067535264093,
+          -0.04641133223287648
+        ]
+      },
+      "visual_minus_dedup": {
+        "delta_bleu_4": -1.3231195145902177,
+        "paired_95_interval": [
+          -2.7772483459793946,
+          -0.10180934394982552
+        ]
+      }
+    },
+    "signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+  },
+  "reference_assisted_diagnostic_raw_bleu_4": 32.848703585169396
+}

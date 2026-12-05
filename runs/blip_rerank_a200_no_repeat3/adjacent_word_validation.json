@@ -1,0 +1,58 @@
+{
+  "validation_images": 500,
+  "baseline_column": "fallback_only",
+  "bleu_signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "scores": {
+    "before": {
+      "bleu_4": 27.483188002692355,
+      "tokens": 4273,
+      "effective_reference_tokens": 4716,
+      "brevity_penalty": 0.9015189342042882,
+      "matched_ngrams": [
+        3130,
+        1592,
+        778,
+        326
+      ],
+      "total_ngrams": [
+        4273,
+        3773,
+        3273,
+        2773
+      ],
+      "captions_with_adjacent_repeats": 2
+    },
+    "after": {
+      "bleu_4": 27.504313457932774,
+      "tokens": 4271,
+      "effective_reference_tokens": 4713,
+      "brevity_penalty": 0.9016862619212989,
+      "matched_ngrams": [
+        3130,
+        1592,
+        778,
+        326
+      ],
+      "total_ngrams": [
+        4271,
+        3771,
+        3271,
+        2771
+      ],
+      "captions_with_adjacent_repeats": 0
+    }
+  },
+  "delta_bleu_4": 0.0211254552404192,
+  "changes": [
+    {
+      "image_id": "2373234213_4ebe9c4ee5.jpg",
+      "before": "a young boy is jumping on a tram tram",
+      "after": "a young boy is jumping on a tram"
+    },
+    {
+      "image_id": "1263126002_881ebd7ac9.jpg",
+      "before": "a baby in a green cribing cribing",
+      "after": "a baby in a green cribing"
+    }
+  ]
+}

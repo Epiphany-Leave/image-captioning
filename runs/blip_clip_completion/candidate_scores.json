@@ -1,0 +1,32 @@
+[
+  {
+    "image_id": "2373234213_4ebe9c4ee5.jpg",
+    "before": "a young boy is jumping on a tram",
+    "after": "a young boy is jumping on a trampoline",
+    "selected_index": 1,
+    "candidates": [
+      {
+        "caption": "a young boy is jumping on a tram",
+        "cosine_similarity": 0.26396164298057556
+      },
+      {
+        "caption": "a young boy is jumping on a trampoline",
+        "cosine_similarity": 0.34112125635147095
+      }
+    ],
+    "similarity_gain_over_original": 0.07715961337089539
+  },
+  {
+    "image_id": "1263126002_881ebd7ac9.jpg",
+    "before": "a baby in a green cribing",
+    "after": "a baby in a green cribing",
+    "selected_index": 0,
+    "candidates": [
+      {
+        "caption": "a baby in a green cribing",
+        "cosine_similarity": 0.28985515236854553
+      }
+    ],
+    "similarity_gain_over_original": 0.0
+  }
+]

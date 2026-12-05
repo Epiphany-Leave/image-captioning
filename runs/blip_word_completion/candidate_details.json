@@ -1,0 +1,50 @@
+[
+  {
+    "image_id": "2373234213_4ebe9c4ee5.jpg",
+    "fallback_only": "a young boy is jumping on a tram tram",
+    "before": "a young boy is jumping on a tram",
+    "suspects": {
+      "tram": 1
+    },
+    "candidates": [
+      {
+        "word": "tram",
+        "training_document_frequency": 1,
+        "caption": "a young boy is jumping on a tram",
+        "scored_tokens": 9,
+        "mean_logp": -1.219744324684143,
+        "sum_logp": -10.977698922157288
+      },
+      {
+        "word": "trampoline",
+        "training_document_frequency": 36,
+        "caption": "a young boy is jumping on a trampoline",
+        "scored_tokens": 11,
+        "mean_logp": -1.448591947555542,
+        "sum_logp": -15.934511423110962
+      }
+    ],
+    "after": "a young boy is jumping on a tram",
+    "reason": "original_best_mean_logp"
+  },
+  {
+    "image_id": "1263126002_881ebd7ac9.jpg",
+    "fallback_only": "a baby in a green cribing cribing",
+    "before": "a baby in a green cribing",
+    "suspects": {
+      "cribing": 0
+    },
+    "candidates": [
+      {
+        "word": "cribing",
+        "training_document_frequency": 0,
+        "caption": "a baby in a green cribing",
+        "scored_tokens": 9,
+        "mean_logp": -1.060283899307251,
+        "sum_logp": -9.542555093765259
+      }
+    ],
+    "after": "a baby in a green cribing",
+    "reason": "no_training_prefix_extension"
+  }
+]

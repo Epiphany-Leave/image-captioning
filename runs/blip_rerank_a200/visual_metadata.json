@@ -1,0 +1,56 @@
+{
+  "model": "Salesforce/blip-image-captioning-base",
+  "revision": "82a37760796d32b1411fe092ab5d4e227313294b",
+  "checkpoint": "runs/blip_steps_a/step_200/decoder_last2.pt",
+  "training_seed": 42,
+  "image_archive": "data/buaa-ml-2026-fall-team3-ic.zip",
+  "image_directory": "data/images",
+  "split": "runs/fixed_caption/split.csv",
+  "candidate_pool": "runs/blip_rerank_a200/candidates.csv",
+  "score": "Mean next-token log probability with the real image minus the mean across fixed training images",
+  "negative_seed": 42,
+  "negative_image_ids": [
+    "2358898017_24496b80e8.jpg",
+    "1332823164_c70a5d930e.jpg",
+    "1087539207_9f77ab3aaf.jpg",
+    "2439154641_bbf985aa57.jpg",
+    "1794818900_e0ffdd268e.jpg",
+    "1625306051_7099519baa.jpg",
+    "1542033433_5453d4c466.jpg",
+    "1389651420_8d95d8f6ed.jpg"
+  ],
+  "negative_sampling": "random.Random(42).sample(sorted(train_ids), 8)",
+  "vision_batch_size": 4,
+  "decoder_dtype": "torch.float16",
+  "log_prob_dtype": "torch.float32",
+  "tokens": "Use BOS as first input. Score caption tokens and SEP. Exclude the first input and padding.",
+  "tie_order": [
+    "default",
+    "greedy",
+    "beam3_lp1"
+  ],
+  "validation_images": 500,
+  "selected_source_counts": {
+    "greedy": 153,
+    "default": 308,
+    "beam3_lp1": 39
+  },
+  "wrong_image_control": {
+    "target_image_id": "2358898017_24496b80e8.jpg",
+    "baseline": "Same mean over all eight fixed training images.",
+    "selected_source_counts": {
+      "default": 219,
+      "greedy": 187,
+      "beam3_lp1": 94
+    },
+    "changed_caption_count": 249
+  },
+  "sanity_check": {
+    "image_id": "241345811_46b5f157d4.jpg",
+    "swapped_train_image_id": "2358898017_24496b80e8.jpg",
+    "same_caption": "a group of football players standing on a field",
+    "real_mean_logp": -0.7670429944992065,
+    "swapped_mean_logp": -2.602144718170166,
+    "real_minus_swapped": 1.8351017236709595
+  }
+}
