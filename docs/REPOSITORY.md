@@ -7,8 +7,8 @@
 - `runs/fixed_caption/{metrics.json,split.csv}`：固定划分与低成本参照。
 - `runs/blip_base/metrics.json` 及验证预测：预训练权重版本、评分对照和训练所需元信息。
 - A/B、种子、解码实验的指标与验证预测：解释为什么选定 A200，并供现有分析脚本复算。
-- A200 候选、去重复、CLIP 和格式对照：当前验证及提交生成的直接输入。
-- 当前最终 CSV、其前序候选与中间 CSV：用于复现最终 500 条描述。
+- A200 候选、去重复、CLIP 和格式对照：复现历史 BLIP 验证与测试 CSV 的输入。
+- [Florence 实验产物](../runs/florence_last2_seed42/)：零样本/微调指标、训练曲线数据、验证预测、对照统计及当前 500 条测试预测。可按 [复现说明](FLORENCE.md)重新生成；本仓库不跟踪基础或微调权重。
 
 这些基线与中间结果有下游读取关系，清理前应检查引用。缓存和下载权重不在 Git 中。
 
@@ -22,7 +22,7 @@
 | `runs/blip_last2_beam3/submission.csv` | 旧解码提交已被后续方案取代 |
 | `runs/blip_last2_beam3_lp0/submission.csv` | 旧解码提交已被 A200 流程取代 |
 | `runs/blip_steps_b/learning_curves_ab.png` | 保留延长 B 至 750 步的最终对照图 |
-| `submit_blip_beam3.py` | 旧单策略提交入口已由当前候选流程取代 |
+| `submit_blip_beam3.py` | 旧单策略入口后来由 BLIP 候选流程取代 |
 | `runs/blip_last2/validation_predictions.csv` | 500 条内容已完整保存在 beam 对照中 |
 | `runs/blip_steps_b/peak_comparison.json` | 保留延长至 750 步后的最终峰值报告 |
 | `runs/blip_steps_a/learning_curves.png` | 保留最终 A/B 联合曲线即可 |

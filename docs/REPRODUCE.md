@@ -1,6 +1,6 @@
 # 环境、数据与复现步骤
 
-本页复现原 BLIP/CLIP 实验；当前最佳单模型采用独立的 [Florence 复现环境和命令](FLORENCE.md)。
+本页只复现原 BLIP/CLIP 实验。当前方案请使用独立的 [Florence 复现环境和命令](FLORENCE.md)；若只需要成品，可直接下载 [Florence 测试预测 CSV](../runs/florence_last2_seed42/submission.csv)，无需重训。
 
 ## 1. 已有 WSL 环境
 
@@ -120,7 +120,7 @@ python finetune_blip.py --training-seed 42 --learning-rate 1e-5 --compare-steps 
 
 2 个 epoch（遍历训练图片两次）对应 500 次参数更新，每 50 步验证一次，另含第 0 步。B 使用 `5e-6`；训练到 750 步对应 3 个 epoch。
 
-## 6. 复现当前提交文件
+## 6. 复现历史 BLIP 提交文件
 
 使用已有预测复现最后一步：
 

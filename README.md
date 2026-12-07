@@ -8,47 +8,43 @@
 
 ## 从哪里开始
 
-1. 阅读 [实验结果与下一步](docs/EXPERIMENTS.md)，分清模型进步和文字格式带来的分数变化。
-2. 按 [环境、数据与复现步骤](docs/REPRODUCE.md) 准备本地数据并运行。
-3. 按 [代码导航](docs/CODE_MAP.md) 找到对应阶段的脚本。
-4. 由其他 agents 接手时，先读 [AGENTS.md](AGENTS.md)。
+- 复现最佳单模型：[Florence 独立环境、训练、验证和生成测试 CSV](docs/FLORENCE.md)。
+- 学习历史基线：[BLIP/CLIP 实验](docs/EXPERIMENTS.md)与[原流程复现](docs/REPRODUCE.md)。
+- 查找脚本和输入：[代码导航](docs/CODE_MAP.md) · [数据说明](data/README.md) · [协作约定](AGENTS.md)。
 
 ```mermaid
 flowchart TD
-    A[官方图片与五条参考描述] --> B[固定图片划分 split.csv]
+    A[有标注图片：每图 5 条参考] --> B[按图片固定划分]
     B --> C[2000 张训练图片]
     B --> D[500 张验证图片]
-    C --> E[BLIP-base 仅微调解码器最后两层]
-    E --> F[A200 权重]
-    F --> G[生成多种解码候选]
-    G --> H[默认选句与去重复]
-    H --> I[剩余重复句重新生成与相邻重复词合并]
-    I --> J[验证集 BLEU 与错例检查]
-    D --> J
-    I --> K[测试集 500 条英文描述]
-    K --> L[核对官方列名、图片 ID 与顺序]
-    L --> M[submission.csv]
-    I --> N[研究分支：CLIP 修正与输出格式对照]
-    N --> J
+    C --> E[Florence：只微调解码器末两层]
+    C --> F[历史对照：BLIP-A200]
+    E --> G[对验证图生成描述]
+    F --> G
+    D --> G
+    D --> H[与每图 5 条参考计算 BLEU-4]
+    G --> H
+    E --> J[对 500 张无标注测试图生成描述]
+    I[无标注测试图片] --> J
+    J --> K[按官方样例核对 ID 和顺序]
+    K --> L[输出测试预测 CSV]
 ```
 
-## 已验证结果
+## 固定验证集结果
 
-统一使用 500 张验证图片、每图 5 条参考描述。BLEU-4（衡量生成句子与参考描述中词语片段的匹配程度）按 0–100 展示，**它不是正确率**。
+同一批 500 张验证图，每图 5 条参考。BLEU-4 衡量词语片段与参考描述的匹配程度，**不是正确率**。原格式与统一首字母/句末标点分别报告，避免把格式增益算成模型改进。
 
-| 方法 | 本地 BLEU-4 | 结果位置 |
-|---|---:|---|
-| 固定句基线 | 5.1773 | `runs/fixed_caption/` |
-| BLIP-base 直接生成，贪心解码 | 18.4903 | `runs/blip_base/` |
-| A200，beam=3，length_penalty=0 | 27.2984 | `runs/blip_steps_a/` |
-| A200 + 去重复、局部重生成、相邻词合并 | 27.5043 | `runs/blip_rerank_a200_no_repeat3/` |
-| 上一行 + CLIP 自动补全选句 | 27.5407 | `runs/blip_clip_completion/` |
-| Florence-2-base-ft，零样本 | 31.1686 | `runs/florence_last2_seed42/zero_shot_metrics.json` |
-| **Florence-2-base-ft，微调最后两层** | **39.4573** | `runs/florence_last2_seed42/` |
+| 方法 | 原格式 BLEU-4 | 统一格式 BLEU-4 |
+|---|---:|---:|
+| BLIP-A200 + 去重复（历史基线） | 27.5043 | 35.0026 |
+| Florence-2-base-ft，零样本 | 31.1686 | 31.1768 |
+| GIT 最佳单模解码（Y4a） | 32.6573 | 36.7495 |
+| BLIP + 两个 GIT 检查点融合（Y5） | 33.4411 | 38.0274 |
+| **Florence-2-base-ft，微调末两层** | **39.4573** | **39.4573** |
 
-上述表格保留原始输出格式。大小写和句末标点的单独对照见 [实验结果](docs/EXPERIMENTS.md)。
+GIT 和融合是[组员分支的实验结果](https://github.com/EVENYYF/image-captioning/blob/e5a286cef47f2cced5f4feb8b9e0573fd3ef9582/docs/YIFAN_EXPERIMENTS.md)，不是本仓库中的新训练。更多基线、评分配置和结论边界见 [BLIP/CLIP 实验](docs/EXPERIMENTS.md)与 [Florence 实验](docs/FLORENCE.md)。
 
-## 当前提交文件
+## 当前测试预测
 
 [Florence 测试预测 CSV](runs/florence_last2_seed42/submission.csv)：500 条非空英文描述、`image_id,caption` 两列，图片 ID 与顺序按官方样例排列。39.4573 是本地验证 BLEU-4，不是测试分；此文件未向评分平台提交。
 

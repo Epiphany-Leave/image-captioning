@@ -27,5 +27,7 @@ python -m zipfile -c data/image_captioning.zip data/flickr8k_dataset
 这会生成本地输入包 `data/image_captioning.zip`，ZIP 顶层目录为 `flickr8k_dataset/`。
 已有该 ZIP 时直接使用。ZIP 是解压数据的副本，已由 Git 忽略。
 
-训练还会直接读取解压后的 `data/flickr8k_dataset/data/images/`，因此保留该目录。
+历史 BLIP 训练还会直接读取解压后的 `data/flickr8k_dataset/data/images/`，因此保留该目录。
 数据按本次实验的原文件保存，项目没有为上游图片和标注另行指定许可。
+
+[Florence 当前方案](../docs/FLORENCE.md)沿用同一划分。测试图片只用于生成描述，输出按样例顺序排列；[现成 CSV](../runs/florence_last2_seed42/submission.csv)未包含测试参考答案或评分。

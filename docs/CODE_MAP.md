@@ -1,9 +1,10 @@
 # 代码导航
 
-所有命令从仓库根目录执行。先阅读一条主线，再按需要查看研究扩展。
+所有命令从仓库根目录执行。[当前 Florence 路线](FLORENCE.md)独立于历史 BLIP/CLIP 环境；若只复算 BLIP，见[原流程复现](REPRODUCE.md)。
 
 | 学习阶段 | 脚本 | 主要问题 |
 |---|---|---|
+| 当前最佳单模型 | `finetune_florence.py` | 分别运行 `train`、`eval`、`test`：微调末两层、评分验证图、生成无标签测试 CSV。 |
 | 数据与固定句 | `fixed_caption.py` | 图片、5 条参考描述和 train/validation 如何对应？ |
 | 预训练基线 | `blip_baseline.py` | 图片怎样变成描述，BLEU 如何计算，CSV 怎样写出？ |
 | 轻量微调 | `finetune_blip.py` | 哪些参数更新，损失怎样反向传播，如何保存最后两层？ |
@@ -15,7 +16,6 @@
 | 限制重复 | `compare_no_repeat_trigrams.py`、`validate_adjacent_words.py` | 哪种重复处理影响最小？ |
 | 自动补全 | `validate_word_completion.py`、`validate_clip_completion.py` | 候选从哪里来，BLIP 与 CLIP 如何选句？ |
 | 格式对照 | `validate_output_format.py` | 大小写和标点各自影响多少分？ |
-| Florence 轻量微调与评估 | `finetune_florence.py` | 怎样冻结编码器、只训练末两层并复现验证和测试预测？ |
 | BLIP 测试集输出 | `submit_rerank_a200.py` → `submit_no_repeat_fallback.py` → `submit_adjacent_merged.py` | 怎样复现原 BLIP 提交流程？ |
 
 ## 三个容易混淆的概念
