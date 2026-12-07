@@ -1,0 +1,128 @@
+{
+  "checkpoint": "florence-community/Florence-2-base-ft@0b03b6f15a4a211370fb204aee4e7dd48887ea37",
+  "init_weights": "runs/yifan_florence_f6_mle_seed44/trainable_weights.safetensors",
+  "split_sha256": "363ae442956b840e4fbdfdcc6e1545ae5681ee104e0296502aa92f455d6d8c09",
+  "device": "mps",
+  "device_name": "Apple Silicon MPS",
+  "pytorch": "2.11.0",
+  "transformers": "5.8.0",
+  "train_scope": "decoder_last2",
+  "scst_config": {
+    "baseline_mode": "rloo",
+    "epochs": 1.0,
+    "total_steps": 125,
+    "batch_size": 16,
+    "num_samples": 4,
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "lr": 2e-06,
+    "ce_weight": 0.1,
+    "kl_beta": 0.1,
+    "seed": 44,
+    "train_seconds": 313.8,
+    "greedy_reward_first25": 0.3874,
+    "greedy_reward_last25": 0.4041
+  },
+  "decode": {
+    "task": "<CAPTION>",
+    "num_beams": 3,
+    "length_penalty": 0.8
+  },
+  "init_val_fp32_3_10": {
+    "signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "raw": {
+      "bleu4": 40.2941,
+      "bp": 1.0,
+      "mean_tokens": 10.898,
+      "precisions": [
+        82.47,
+        53.57,
+        32.5,
+        18.36
+      ]
+    },
+    "formatted": {
+      "bleu4": 40.2941,
+      "bp": 1.0,
+      "mean_tokens": 10.898,
+      "precisions": [
+        82.47,
+        53.57,
+        32.5,
+        18.36
+      ]
+    },
+    "repeated_trigrams": 0,
+    "adjacent_repeats": 0,
+    "prefix_truncations": 0,
+    "raw_vs_fmt_diffs": 0
+  },
+  "validation": {
+    "signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "raw": {
+      "bleu4": 41.0408,
+      "bp": 1.0,
+      "mean_tokens": 10.578,
+      "precisions": [
+        83.38,
+        54.27,
+        33.18,
+        18.9
+      ]
+    },
+    "formatted": {
+      "bleu4": 41.0408,
+      "bp": 1.0,
+      "mean_tokens": 10.578,
+      "precisions": [
+        83.38,
+        54.27,
+        33.18,
+        18.9
+      ]
+    },
+    "repeated_trigrams": 0,
+    "adjacent_repeats": 0,
+    "prefix_truncations": 0,
+    "raw_vs_fmt_diffs": 0
+  },
+  "sweep": [
+    {
+      "num_beams": 3,
+      "length_penalty": 1.0,
+      "raw_bleu4": 40.7678,
+      "fmt_bleu4": 40.7678,
+      "bp": 1.0,
+      "mean_tokens": 10.874,
+      "p1": 83.17,
+      "p2": 54.1,
+      "p3": 32.88,
+      "p4": 18.67,
+      "rep3": 0,
+      "adj": 0,
+      "trunc": 0,
+      "eval_seconds": 27.1
+    },
+    {
+      "num_beams": 3,
+      "length_penalty": 0.8,
+      "raw_bleu4": 41.0408,
+      "fmt_bleu4": 41.0408,
+      "bp": 1.0,
+      "mean_tokens": 10.578,
+      "p1": 83.38,
+      "p2": 54.27,
+      "p3": 33.18,
+      "p4": 18.9,
+      "rep3": 0,
+      "adj": 0,
+      "trunc": 0,
+      "eval_seconds": 27.4
+    }
+  ],
+  "direct_verification": {
+    "exact_matches_vs_cached": 493,
+    "direct_fmt_bleu4": 41.0982,
+    "direct_seconds": 65.6
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "checkpoint": "florence-community/Florence-2-base-ft@0b03b6f15a4a211370fb204aee4e7dd48887ea37",
+  "split_sha256": "363ae442956b840e4fbdfdcc6e1545ae5681ee104e0296502aa92f455d6d8c09",
+  "device": "mps",
+  "device_name": "Apple Silicon MPS",
+  "pytorch": "2.11.0",
+  "transformers": "5.8.0",
+  "train_scope": "decoder_lora",
+  "decode": {
+    "task": "<CAPTION>",
+    "num_beams": 4,
+    "length_penalty": 0.6,
+    "weight_variant": "ema",
+    "no_repeat_ngram_size": 0,
+    "max_new_tokens": 32
+  },
+  "training": {
+    "caption_mode": "all5",
+    "epochs": 1.0,
+    "total_steps": 625,
+    "effective_batch": 16,
+    "microbatch": 8,
+    "lr": 0.0003,
+    "warmup_ratio": 0.1,
+    "label_smoothing": 0.1,
+    "weight_decay": 0.01,
+    "ema_decay": 0.99,
+    "lora": {
+      "r": 16,
+      "alpha": 32.0,
+      "dropout": 0.05
+    },
+    "seed": 42,
+    "trainable_params": 1916928,
+    "total_params": 233360896,
+    "train_cache_seconds": 0.0,
+    "train_seconds": 202.75,
+    "loss_first50": 3.3681,
+    "loss_last50": 2.98,
+    "grad_mean": 1.1595,
+    "grad_max": 1.6732,
+    "best_step": 250
+  },
+  "validation": {
+    "signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "raw": {
+      "bleu4": 39.4173,
+      "bp": 0.9979,
+      "mean_tokens": 10.306,
+      "precisions": [
+        83.27,
+        53.49,
+        31.54,
+        17.33
+      ]
+    },
+    "formatted": {
+      "bleu4": 39.4173,
+      "bp": 0.9979,
+      "mean_tokens": 10.306,
+      "precisions": [
+        83.27,
+        53.49,
+        31.54,
+        17.33
+      ]
+    },
+    "repeated_trigrams": 0,
+    "adjacent_repeats": 0,
+    "prefix_truncations": 0,
+    "raw_vs_fmt_diffs": 0
+  },
+  "sweep": [
+    {
+      "weight_variant": "raw",
+      "num_beams": 3,
+      "length_penalty": 1.0,
+      "raw_bleu4": 38.4404,
+      "fmt_bleu4": 38.4404,
+      "bp": 1.0,
+      "mean_tokens": 11.236,
+      "p1": 81.22,
+      "p2": 51.88,
+      "p3": 30.71,
+      "p4": 16.88,
+      "rep3": 0,
+      "trunc": 0,
+      "eval_seconds": 31.3
+    },
+    {
+      "weight_variant": "raw",
+      "num_beams": 3,
+      "length_penalty": 0.8,
+      "raw_bleu4": 38.5616,
+      "fmt_bleu4": 38.5616,
+      "bp": 1.0,
+      "mean_tokens": 10.894,
+      "p1": 81.73,
+      "p2": 52.35,
+      "p3": 30.76,
+      "p4": 16.8,
+      "rep3": 0,
+      "trunc": 0,
+      "eval_seconds": 31.2
+    },
+    {
+      "weight_variant": "raw",
+      "num_beams": 4,
+      "length_penalty": 0.6,
+      "raw_bleu4": 39.3322,
+      "fmt_bleu4": 39.3322,
+      "bp": 0.9938,
+      "mean_tokens": 10.358,
+      "p1": 83.05,
+      "p2": 53.69,
+      "p3": 31.78,
+      "p4": 17.31,
+      "rep3": 0,
+      "trunc": 0,
+      "eval_seconds": 37.1
+    },
+    {
+      "weight_variant": "ema",
+      "num_beams": 3,
+      "length_penalty": 1.0,
+      "raw_bleu4": 38.3892,
+      "fmt_bleu4": 38.3892,
+      "bp": 1.0,
+      "mean_tokens": 11.178,
+      "p1": 81.21,
+      "p2": 51.88,
+      "p3": 30.64,
+      "p4": 16.83,
+      "rep3": 0,
+      "trunc": 0,
+      "eval_seconds": 31.1
+    },
+    {
+      "weight_variant": "ema",
+      "num_beams": 3,
+      "length_penalty": 0.8,
+      "raw_bleu4": 38.7577,
+      "fmt_bleu4": 38.7577,
+      "bp": 1.0,
+      "mean_tokens": 10.816,
+      "p1": 81.86,
+      "p2": 52.63,
+      "p3": 30.97,
+      "p4": 16.91,
+      "rep3": 0,
+      "trunc": 0,
+      "eval_seconds": 30.9
+    },
+    {
+      "weight_variant": "ema",
+      "num_beams": 4,
+      "length_penalty": 0.6,
+      "raw_bleu4": 39.4173,
+      "fmt_bleu4": 39.4173,
+      "bp": 0.9979,
+      "mean_tokens": 10.306,
+      "p1": 83.27,
+      "p2": 53.49,
+      "p3": 31.54,
+      "p4": 17.33,
+      "rep3": 0,
+      "trunc": 0,
+      "eval_seconds": 36.6
+    }
+  ],
+  "direct_verification": null,
+  "test_audit": null
+}

@@ -1,0 +1,144 @@
+{
+  "checkpoint": "florence-community/Florence-2-base-ft@0b03b6f15a4a211370fb204aee4e7dd48887ea37",
+  "init_weights": "runs/yifan_florence_f1a_baseline_mps/trainable_weights.safetensors",
+  "split_sha256": "363ae442956b840e4fbdfdcc6e1545ae5681ee104e0296502aa92f455d6d8c09",
+  "device": "mps",
+  "device_name": "Apple Silicon MPS",
+  "pytorch": "2.11.0",
+  "transformers": "5.8.0",
+  "train_scope": "decoder_last2",
+  "scst_config": {
+    "baseline_mode": "rloo",
+    "epochs": 1.0,
+    "total_steps": 125,
+    "batch_size": 16,
+    "num_samples": 4,
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "lr": 2e-06,
+    "ce_weight": 0.1,
+    "kl_beta": 0.1,
+    "seed": 42,
+    "train_seconds": 419.7,
+    "greedy_reward_first25": 0.3929,
+    "greedy_reward_last25": 0.3873
+  },
+  "decode": {
+    "task": "<CAPTION>",
+    "num_beams": 3,
+    "length_penalty": 0.8
+  },
+  "init_val_fp32_3_10": {
+    "signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "raw": {
+      "bleu4": 40.1471,
+      "bp": 1.0,
+      "mean_tokens": 10.836,
+      "precisions": [
+        82.8,
+        53.68,
+        32.3,
+        18.1
+      ]
+    },
+    "formatted": {
+      "bleu4": 40.1471,
+      "bp": 1.0,
+      "mean_tokens": 10.836,
+      "precisions": [
+        82.8,
+        53.68,
+        32.3,
+        18.1
+      ]
+    },
+    "repeated_trigrams": 0,
+    "adjacent_repeats": 0,
+    "prefix_truncations": 0,
+    "raw_vs_fmt_diffs": 0
+  },
+  "validation": {
+    "signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "raw": {
+      "bleu4": 41.0938,
+      "bp": 1.0,
+      "mean_tokens": 10.392,
+      "precisions": [
+        83.62,
+        54.75,
+        33.37,
+        18.67
+      ]
+    },
+    "formatted": {
+      "bleu4": 41.0938,
+      "bp": 1.0,
+      "mean_tokens": 10.392,
+      "precisions": [
+        83.62,
+        54.75,
+        33.37,
+        18.67
+      ]
+    },
+    "repeated_trigrams": 0,
+    "adjacent_repeats": 0,
+    "prefix_truncations": 0,
+    "raw_vs_fmt_diffs": 0
+  },
+  "sweep": [
+    {
+      "num_beams": 3,
+      "length_penalty": 1.0,
+      "raw_bleu4": 40.8098,
+      "fmt_bleu4": 40.8098,
+      "bp": 1.0,
+      "mean_tokens": 10.81,
+      "p1": 83.13,
+      "p2": 54.37,
+      "p3": 33.05,
+      "p4": 18.57,
+      "rep3": 0,
+      "adj": 0,
+      "trunc": 0,
+      "eval_seconds": 27.2
+    },
+    {
+      "num_beams": 3,
+      "length_penalty": 0.8,
+      "raw_bleu4": 41.0938,
+      "fmt_bleu4": 41.0938,
+      "bp": 1.0,
+      "mean_tokens": 10.392,
+      "p1": 83.62,
+      "p2": 54.75,
+      "p3": 33.37,
+      "p4": 18.67,
+      "rep3": 0,
+      "adj": 0,
+      "trunc": 0,
+      "eval_seconds": 27.0
+    },
+    {
+      "num_beams": 4,
+      "length_penalty": 0.6,
+      "raw_bleu4": 40.3195,
+      "fmt_bleu4": 40.3195,
+      "bp": 0.992,
+      "mean_tokens": 9.974,
+      "p1": 83.92,
+      "p2": 54.78,
+      "p3": 32.86,
+      "p4": 18.07,
+      "rep3": 0,
+      "adj": 0,
+      "trunc": 0,
+      "eval_seconds": 31.8
+    }
+  ],
+  "direct_verification": {
+    "exact_matches_vs_cached": 490,
+    "direct_fmt_bleu4": 40.9669,
+    "direct_seconds": 66.3
+  }
+}
