@@ -27,10 +27,12 @@
 - A200 仅训练解码器第 10、11 层（从 0 编号）；其余参数含视觉编码器冻结。小批 2、累积 4，共 8 张图更新一次。
 - 默认生成参数为 `num_beams=3`、`length_penalty=0`、`max_new_tokens=32`。BLIP 推理 FP16，训练 BF16/FP32 参数，冻结 CLIP 评分 FP32。
 - `runs/blip_steps_a/step_200/decoder_last2.pt` 只含最后两层参数。先加载指定版本的完整 BLIP，再严格加载这部分权重；它不含优化器状态，不能直接恢复完整训练进度。
-- 当前提交流程为三种解码候选 → 默认优先、去重复选句 → 仅全部重复图片重生成 → 合并相邻重复词。
+- 原 BLIP 提交流程为三种解码候选 → 默认优先、去重复选句 → 仅全部重复图片重生成 → 合并相邻重复词。
 - 词级重复检查与生成时的 token 约束单位不同，不能假定 `no_repeat_ngram_size=3` 消除了所有重复词。
 - 最终文件为 `runs/blip_rerank_a200_no_repeat3/test_adjacent_merged/submission.csv`，对应原始格式的验证流程，尚未应用 CLIP 补全或新格式转换。
 - CLIP 补全目前只改变 1 张验证图片，属于待进一步复核的研究扩展。
+
+- 当前最佳单模型和测试预测见 [Florence 复现说明](docs/FLORENCE.md)；其依赖与 BLIP 分开，验证分数不是正式测试分。
 
 ## 修改、清理与交付
 

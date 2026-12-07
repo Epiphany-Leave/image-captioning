@@ -1,0 +1,30 @@
+{
+  "florence_zero": {
+    "raw": 31.168553368916474,
+    "formatted": 31.17683969325749
+  },
+  "florence_tuned": {
+    "raw": 39.45728662399808,
+    "formatted": 39.45728662399808
+  },
+  "git_y1b": {
+    "raw": 32.55091004004798,
+    "formatted": 36.63808716447646
+  },
+  "tuned_minus_florence_zero": {
+    "delta": 8.280446930740588,
+    "paired_95_interval_fixed_predictions": [
+      6.1316147047277925,
+      10.35915043021732
+    ],
+    "draws": 5000
+  },
+  "tuned_minus_git_y1b": {
+    "delta": 2.81919945952162,
+    "paired_95_interval_fixed_predictions": [
+      0.6471985514813031,
+      4.96249937683893
+    ],
+    "draws": 5000
+  }
+}

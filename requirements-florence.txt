@@ -1,0 +1,6 @@
+# Install the PyTorch 2.11.0 CUDA 13.0 wheel separately; see docs/FLORENCE.md.
+transformers==5.8.0
+sacrebleu==2.6.0
+Pillow==13.0.0
+safetensors==0.8.0
+numpy==2.4.6

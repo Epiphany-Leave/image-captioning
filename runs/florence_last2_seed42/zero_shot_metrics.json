@@ -1,0 +1,39 @@
+{
+  "raw": {
+    "bleu4": 31.168553368916474,
+    "bp": 1.0,
+    "mean_tokens": 10.78,
+    "precisions": [
+      76.01113172541744,
+      43.31288343558282,
+      23.28018223234624,
+      12.313624678663238
+    ]
+  },
+  "formatted": {
+    "bleu4": 31.17683969325749,
+    "bp": 1.0,
+    "mean_tokens": 10.782,
+    "precisions": [
+      76.03413095900575,
+      43.32447352279697,
+      23.297654292871783,
+      12.310460035980467
+    ]
+  },
+  "signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "n": 500,
+  "decode": {
+    "task": "<CAPTION>",
+    "num_beams": 3,
+    "max_new_tokens": 32,
+    "sampling": false
+  },
+  "checkpoint": "florence-community/Florence-2-base-ft@0b03b6f15a4a211370fb204aee4e7dd48887ea37",
+  "pytorch": "2.11.0+cu130",
+  "transformers": "5.8.0",
+  "device": "NVIDIA GeForce RTX 5060",
+  "dtype": "fp16",
+  "seconds": 39.08797591899997,
+  "split_sha256": "363ae442956b840e4fbdfdcc6e1545ae5681ee104e0296502aa92f455d6d8c09"
+}

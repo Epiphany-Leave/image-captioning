@@ -2,7 +2,9 @@
 
 输入一张图片，生成一句英文描述。项目围绕“先理解微调，再用对照实验改进模型”展开，运行环境是 WSL Ubuntu、Python 3.11 和 RTX 5060 8 GB。
 
-**当前基准采用种子 42 的 A200 权重**（学习率 `1e-5`，训练 200 次参数更新，只更新文本解码器最后两层）。在此基础上比较解码、去重复、格式处理与冻结 CLIP 选句。
+**BLIP 对照基准采用种子 42 的 A200 权重**（学习率 `1e-5`，训练 200 次参数更新，只更新文本解码器最后两层）。在此基础上比较解码、去重复、格式处理与冻结 CLIP 选句。
+
+**当前最佳单模型：Florence-2-base-ft。** 只微调解码器最后两层，500 张固定验证图 BLEU-4 从 31.18 提至 **39.46**。见 [Florence 实验与复现](docs/FLORENCE.md)。
 
 ## 从哪里开始
 
@@ -41,14 +43,16 @@ flowchart TD
 | A200，beam=3，length_penalty=0 | 27.2984 | `runs/blip_steps_a/` |
 | A200 + 去重复、局部重生成、相邻词合并 | 27.5043 | `runs/blip_rerank_a200_no_repeat3/` |
 | 上一行 + CLIP 自动补全选句 | 27.5407 | `runs/blip_clip_completion/` |
+| Florence-2-base-ft，零样本 | 31.1686 | `runs/florence_last2_seed42/zero_shot_metrics.json` |
+| **Florence-2-base-ft，微调最后两层** | **39.4573** | `runs/florence_last2_seed42/` |
 
 上述表格保留原始输出格式。大小写和句末标点的单独对照见 [实验结果](docs/EXPERIMENTS.md)。
 
 ## 当前提交文件
 
-`runs/blip_rerank_a200_no_repeat3/test_adjacent_merged/submission.csv`
+[Florence 测试预测 CSV](runs/florence_last2_seed42/submission.csv)：500 条非空英文描述、`image_id,caption` 两列，图片 ID 与顺序按官方样例排列。39.4573 是本地验证 BLEU-4，不是测试分；此文件未向评分平台提交。
 
-该文件包含 500 条描述，列名为 `image_id,caption`，图片 ID 与顺序按官方提交样例排列。它对应 27.5043 的验证流程。CLIP 修正和格式实验有各自的验证记录，尚未进入这个测试文件。
+[原 BLIP-A200 提交文件](runs/blip_rerank_a200_no_repeat3/test_adjacent_merged/submission.csv) 保留供对照。
 
 ## 仓库结构
 

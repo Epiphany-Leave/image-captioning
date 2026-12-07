@@ -15,7 +15,8 @@
 | 限制重复 | `compare_no_repeat_trigrams.py`、`validate_adjacent_words.py` | 哪种重复处理影响最小？ |
 | 自动补全 | `validate_word_completion.py`、`validate_clip_completion.py` | 候选从哪里来，BLIP 与 CLIP 如何选句？ |
 | 格式对照 | `validate_output_format.py` | 大小写和标点各自影响多少分？ |
-| 测试集输出 | `submit_rerank_a200.py` → `submit_no_repeat_fallback.py` → `submit_adjacent_merged.py` | 怎样复现当前提交流程？ |
+| Florence 轻量微调与评估 | `finetune_florence.py` | 怎样冻结编码器、只训练末两层并复现验证和测试预测？ |
+| BLIP 测试集输出 | `submit_rerank_a200.py` → `submit_no_repeat_fallback.py` → `submit_adjacent_merged.py` | 怎样复现原 BLIP 提交流程？ |
 
 ## 三个容易混淆的概念
 
