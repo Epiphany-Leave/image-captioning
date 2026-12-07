@@ -42,7 +42,7 @@ flowchart TD
 | BLIP + 两个 GIT 检查点融合（Y5） | 33.4411 | 38.0274 |
 | **Florence-2-base-ft，微调末两层** | **39.4573** | **39.4573** |
 
-GIT 和融合是[组员分支的实验结果](https://github.com/EVENYYF/image-captioning/blob/e5a286cef47f2cced5f4feb8b9e0573fd3ef9582/docs/YIFAN_EXPERIMENTS.md)，不是本仓库中的新训练。更多基线、评分配置和结论边界见 [BLIP/CLIP 实验](docs/EXPERIMENTS.md)与 [Florence 实验](docs/FLORENCE.md)。
+GIT 和融合是[组员分支的实验结果](https://github.com/EVENYYF/image-captioning/blob/e5a286cef47f2cced5f4feb8b9e0573fd3ef9582/docs/YIFAN_EXPERIMENTS.md)，不是本仓库中的新训练。比较模型大小、训练量和推理成本，见[精度与复杂度对照](docs/COMPLEXITY.md)。更多基线、评分配置和结论边界见 [BLIP/CLIP 实验](docs/EXPERIMENTS.md)与 [Florence 实验](docs/FLORENCE.md)。
 
 ## 当前测试预测
 

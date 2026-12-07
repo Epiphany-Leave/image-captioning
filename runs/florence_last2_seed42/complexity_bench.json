@@ -1,0 +1,43 @@
+{
+  "validation_selection": "first 100 IDs in original validation order",
+  "device": "NVIDIA GeForce RTX 5060",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.8.0",
+  "precision": "FP16",
+  "batch_size": 4,
+  "beam": 3,
+  "max_new_tokens": 32,
+  "warmup_images": 8,
+  "timing_scope": "from decoded RGB images through preprocessing, model generation and text decoding; excludes disk access, image file decoding, warmup and loading weights",
+  "blip_a200_one_pass": {
+    "input_pixels": [
+      384,
+      384
+    ],
+    "parameters": 247414076,
+    "seconds_by_trial": [
+      5.910987111,
+      5.874439021,
+      6.058074593
+    ],
+    "median_seconds": 5.910987111,
+    "peak_torch_allocated_mib": 740.10791015625,
+    "mean_words_split_on_whitespace": 9.07
+  },
+  "florence_last2_one_pass": {
+    "input_pixels": [
+      768,
+      768
+    ],
+    "parameters": 231443968,
+    "seconds_by_trial": [
+      7.544214461,
+      7.191211568,
+      7.599351688
+    ],
+    "median_seconds": 7.544214461,
+    "peak_torch_allocated_mib": 1235.3564453125,
+    "mean_words_split_on_whitespace": 9.76
+  },
+  "caveats": "BLIP uses the pinned A200 checkpoint and original default length penalty 0; this one-pass benchmark excludes extra candidate generation, fallback, deduplication and reranking/pruning. Florence uses its normal caption decoding. GPU allocator peak is not total GPU usage. No matched GIT, LSTM, CLIP or ensemble timing."
+}
