@@ -4,7 +4,9 @@
 
 | 学习阶段 | 脚本 | 主要问题 |
 |---|---|---|
-| 当前最佳单模型 | `finetune_florence.py` | 分别运行 `train`、`eval`、`test`：微调末两层、评分验证图、生成无标签测试 CSV。 |
+| 最终单模型优化（F0–F6） | `analyze_florence_errors.py`、`train_florence_exp.py`、`train_florence_scst.py`、`plot_florence_summary.py` | Florence-2 错例诊断、纯 FP32 监督消融（范围/LoRA/EMA/解码）、SCST vs RLOO 序列对齐、3 种子复核与最终测试 CSV 生成（见 [F0–F6 日志](YIFAN_FLORENCE_EXPERIMENTS.md)）。 |
+| Florence 基础微调 | `finetune_florence.py` | 分别运行 `train`、`eval`、`test`：微调末两层（BF16 基线 `39.46`）、评分验证图、生成无标签测试 CSV。 |
+| 历史跨代对照（Y0–Y5） | `analyze_dataset_and_errors.py`、`train_sat_lstm.py`、`train_git.py`、`eval_git_decoding.py`、`eval_mbr_ensemble.py`、`eval_final_mbr.py` | 数据体检、经典 ResNet50+注意力 LSTM、GIT-base 消融与 BLIP+GIT 跨架构 MBR 融合（见 [Y0–Y5 日志](YIFAN_EXPERIMENTS.md)）。 |
 | 数据与固定句 | `fixed_caption.py` | 图片、5 条参考描述和 train/validation 如何对应？ |
 | 预训练基线 | `blip_baseline.py` | 图片怎样变成描述，BLEU 如何计算，CSV 怎样写出？ |
 | 轻量微调 | `finetune_blip.py` | 哪些参数更新，损失怎样反向传播，如何保存最后两层？ |

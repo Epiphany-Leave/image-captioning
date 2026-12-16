@@ -4,13 +4,14 @@
 
 **BLIP 对照基准采用种子 42 的 A200 权重**（学习率 `1e-5`，训练 200 次参数更新，只更新文本解码器最后两层）。在此基础上比较解码、去重复、格式处理与冻结 CLIP 选句。
 
-**当前最佳单模型：Florence-2-base-ft。** 只微调解码器最后两层，500 张固定验证图 BLEU-4 从 31.18 提至 **39.46**。见 [Florence 实验与复现](docs/FLORENCE.md)。
+**当前最终单模型：Florence-2-base-ft（末两层微调 + 纯 FP32 + 零均值 RLOO 序列对齐 + `beam=3, lp=0.8`）。** 仅微调解码器最后两层（`18.90M / 8.17%` 参数，推理零额外开销），500 张固定验证图 BLEU-4 从零样本 `31.18`、基础微调 `39.46` 进一步提升至 **`41.09`**（端到端无缓存直推 **`40.97`**；3 组独立种子 `42/43/44` 均胜出，无缓存直推均值 **`40.80 ± 0.33`**，测试集 0 重复 / 0 截断）。见 [Florence-2 单模型优化日志（F0–F6）](docs/YIFAN_FLORENCE_EXPERIMENTS.md) 与 [Florence 基础复现](docs/FLORENCE.md)。
 
 ## 从哪里开始
 
-- 复现最佳单模型：[Florence 独立环境、训练、验证和生成测试 CSV](docs/FLORENCE.md)。
-- 学习历史基线：[BLIP/CLIP 实验](docs/EXPERIMENTS.md)与[原流程复现](docs/REPRODUCE.md)。
-- 查找脚本和输入：[代码导航](docs/CODE_MAP.md) · [数据说明](data/README.md) · [协作约定](AGENTS.md)。
+- **最终交付与优化过程**：[Florence-2 单模型优化日志（F0–F6）](docs/YIFAN_FLORENCE_EXPERIMENTS.md) · [Florence 基础环境与复现](docs/FLORENCE.md)。
+- **课程报告与参考文献**：[课程报告素材索引与学术参考文献](docs/REPORT_GUIDE.md)（按章节映射全部证据、图表与已核验论文）。
+- **跨代对照与复杂度权衡**：[精度与复杂度对照](docs/COMPLEXITY.md) · [BLIP/CLIP 实验](docs/EXPERIMENTS.md) · [LSTM / GIT / MBR 历史归档（Y0–Y5）](docs/YIFAN_EXPERIMENTS.md)。
+- **脚本与工程规范**：[代码导航](docs/CODE_MAP.md) · [原 BLIP 流程复现](docs/REPRODUCE.md) · [数据说明](data/README.md) · [协作约定](AGENTS.md)。
 
 ```mermaid
 flowchart TD
@@ -36,19 +37,25 @@ flowchart TD
 
 | 方法 | 原格式 BLEU-4 | 统一格式 BLEU-4 |
 |---|---:|---:|
+| 常数基线（`fixed_caption`） | 5.1773 | 5.1773 |
+| ResNet50 + 注意力 LSTM（Y3，从头训解码器） | 17.3179 | 22.9136 |
 | BLIP-A200 + 去重复（历史基线） | 27.5043 | 35.0026 |
 | Florence-2-base-ft，零样本 | 31.1686 | 31.1768 |
 | GIT 最佳单模解码（Y4a） | 32.6573 | 36.7495 |
-| BLIP + 两个 GIT 检查点融合（Y5） | 33.4411 | 38.0274 |
-| **Florence-2-base-ft，微调末两层** | **39.4573** | **39.4573** |
+| BLIP + 两个 GIT 检查点融合（Y5，601M） | 33.4411 | 38.0274 |
+| Florence-2-base-ft，微调末两层基线（BF16, `3:1.0`） | 39.4573 | 39.4573 |
+| Florence-2-base-ft，纯 FP32 + 解码优化（F1b, `3:0.8`） | 40.5832 | 40.5832 |
+| **Florence-2-base-ft，末两层 + RLOO + `3:0.8`（F5b，预注册 `seed=42`）** | **41.0938** *(直推 40.9669)* | **41.0938** *(直推 40.9669)* |
+| **Florence-2-base-ft，独立三种子复核均值（F6，`seed=42/43/44`）** | **40.79 ± 0.40** *(直推 40.80 ± 0.33)* | **40.79 ± 0.40** *(直推 40.80 ± 0.33)* |
 
-GIT 和融合是[组员分支的实验结果](https://github.com/EVENYYF/image-captioning/blob/e5a286cef47f2cced5f4feb8b9e0573fd3ef9582/docs/YIFAN_EXPERIMENTS.md)，不是本仓库中的新训练。比较模型大小、训练量和推理成本，见[精度与复杂度对照](docs/COMPLEXITY.md)。更多基线、评分配置和结论边界见 [BLIP/CLIP 实验](docs/EXPERIMENTS.md)与 [Florence 实验](docs/FLORENCE.md)。
+![Florence-2 单模型优化路径与 RLOO 对齐机理总结](runs/yifan_florence_final_submission/learning_curves_florence_summary.png)
+
+LSTM / GIT / MBR 历史对照详见本仓库已归档的 [Y0–Y5 实验日志](docs/YIFAN_EXPERIMENTS.md)；Florence-2 系统优化、消融与三种子复核详见 [F0–F6 实验日志](docs/YIFAN_FLORENCE_EXPERIMENTS.md)。比较模型大小、训练量和推理成本，见 [精度与复杂度对照](docs/COMPLEXITY.md)；更多基线、评分配置和结论边界见 [BLIP/CLIP 实验](docs/EXPERIMENTS.md) 与 [Florence 基础复现](docs/FLORENCE.md)。
 
 ## 当前测试预测
 
-[Florence 测试预测 CSV](runs/florence_last2_seed42/submission.csv)：500 条非空英文描述、`image_id,caption` 两列，图片 ID 与顺序按官方样例排列。39.4573 是本地验证 BLEU-4，不是测试分；此文件未向评分平台提交。
-
-[原 BLIP-A200 提交文件](runs/blip_rerank_a200_no_repeat3/test_adjacent_merged/submission.csv) 保留供对照。
+- **最终推荐提交（Exp F5b，预注册主种子 `seed=42`）**：[最终测试预测 CSV](runs/yifan_florence_final_submission/submission.csv)——由 `Florence-2-base-ft` RLOO 权重 + `beam=3, length_penalty=0.8` 端到端无缓存推理生成，500 条非空英文描述、`image_id,caption` 两列，ID 与顺序和官方样例逐行一致，测试集 **0 三词重复 / 0 相邻重复 / 0 半词截断**（配套核验指标见 [metrics.json](runs/yifan_florence_final_submission/metrics.json)）。`41.09 / 40.97` 为本地固定验证集 BLEU-4，非测试分。
+- **历史对照提交保留**：[Florence 基础微调测试预测](runs/florence_last2_seed42/submission.csv)（验证 `39.46`）与 [原 BLIP-A200 提交文件](runs/blip_rerank_a200_no_repeat3/test_adjacent_merged/submission.csv)（验证原格式 `27.50`）保留供回溯对照。
 
 ## 仓库结构
 
@@ -67,11 +74,11 @@ GIT 和融合是[组员分支的实验结果](https://github.com/EVENYYF/image-c
 
 克隆后先按 [数据说明](data/README.md) 生成本地 ZIP，再运行现有脚本。已精简的文件和保留理由见 [文件整理说明](docs/REPOSITORY.md)。
 
-## 来源
+## 来源与参考文献
 
-采用 [Hugging Face Transformers 的 BLIP 接口](https://huggingface.co/docs/transformers/model_doc/blip) 和 [Salesforce/blip-image-captioning-base](https://huggingface.co/Salesforce/blip-image-captioning-base)，思路参考 [BLIP 论文](https://arxiv.org/abs/2201.12086)。CLIP 修正使用 [openai/clip-vit-base-patch32](https://huggingface.co/openai/clip-vit-base-patch32)。
-
-复用选择、依赖许可与环境版本见 [复现说明](docs/REPRODUCE.md#上游来源与复用选择)。
+- **核心预训练模型**：[Florence-2-base-ft](https://huggingface.co/florence-community/Florence-2-base-ft/tree/0b03b6f15a4a211370fb204aee4e7dd48887ea37)（[Florence-2 论文](https://arxiv.org/abs/2311.06242)）、[Salesforce/blip-image-captioning-base](https://huggingface.co/Salesforce/blip-image-captioning-base)（[BLIP 论文](https://arxiv.org/abs/2201.12086)）、[microsoft/git-base-coco](https://huggingface.co/microsoft/git-base-coco)（[GIT 论文](https://arxiv.org/abs/2205.14100)）、[openai/clip-vit-base-patch32](https://huggingface.co/openai/clip-vit-base-patch32)（[CLIP 论文](https://arxiv.org/abs/2103.00020)）。
+- **核心算法与评测论文**：[Show, Attend and Tell](https://arxiv.org/abs/1502.03044)、[SCST](https://arxiv.org/abs/1612.00563)、[RLOO](https://arxiv.org/abs/2402.14740)、[GRPO / DeepSeekMath](https://arxiv.org/abs/2402.03300)、[SacreBLEU](https://arxiv.org/abs/1804.08771)。
+- 完整学术文献列表、章节素材索引与依赖版本见 [课程报告素材索引与参考文献](docs/REPORT_GUIDE.md) 及 [复现说明](docs/REPRODUCE.md#上游来源与复用选择)。
 
 ## 已知限制
 
