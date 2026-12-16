@@ -6,6 +6,18 @@
 
 ---
 
+## 最终交付物速查（可直接提交）
+
+- **最终选定模型（Exp F5b，预注册主种子 `seed=42`）**：`Florence-2-base-ft` 仅微调末 2 层解码器（`18.90M / 8.17%` 参数，推理零额外开销），纯 FP32 MLE（1 轮）→ 零均值 RLOO/GRPO 序列微调（1 轮），推理采用 `beam=3, length_penalty=0.8`。
+- **最终测试集提交文件**：[`runs/yifan_florence_final_submission/submission.csv`](../runs/yifan_florence_final_submission/submission.csv)（由 F5b 权重端到端无缓存推理生成，500 行非空，表头、ID 顺序及格式与 `sample_submission.csv` 完全一致，测试集 **0 三词重复 / 0 相邻重复 / 0 半词截断**；配套核验指标见 `runs/yifan_florence_final_submission/metrics.json`）。
+  - *说明*：`runs/yifan_florence_f5b_rloo_last2/` 目录仅存放训练与 500 图验证集记录；通过 Exp F6 三种子独立复核后，才将 F5b 的最终测试集推理结果统一导出至 `runs/yifan_florence_final_submission/submission.csv`。
+- **核心验证集成绩**：`seed=42` 缓存 **`41.0938`** / 端到端无缓存直推 **`40.9669`**（相对主仓 `39.46` 配对 Bootstrap `+1.64`，95% CI `[+0.49, +2.64]`，`P=0.9985`）；独立三种子（`seed=42/43/44`）无缓存直推均值 **`40.80 ± 0.33`**（3/3 种子均胜过 MLE 与主仓基线）。
+- **优化路径与机理总结图**：[`runs/yifan_florence_final_submission/learning_curves_florence_summary.png`](../runs/yifan_florence_final_submission/learning_curves_florence_summary.png)（绘图脚本 `plot_florence_summary.py`）
+
+![Florence-2 单模型优化路径与 RLOO 对齐机理总结](../runs/yifan_florence_final_submission/learning_curves_florence_summary.png)
+
+---
+
 ## 本机实验环境与双层日志规范
 
 - **硬件与系统**：Apple M5 Pro（48 GB 统一内存）、macOS 27.2.1（arm64）、PyTorch MPS 后端（原生支持 `torch.bfloat16` 与 `torch.float16`；与主仓参考环境 WSL + RTX 5060 8 GB CUDA 存在硬件差异，跨平台复现与对照均标明设备与精度）。
@@ -54,7 +66,7 @@
 | Exp F4c | 短程退火验证：`decoder_all6`, `0.4 ep` (250 步完整退火), `lr=1.5e-5`（最优 `3:0.8`） | 40.1407 | 40.1407 | 0.999 | 10.60 | 0 / 0 | `runs/yifan_florence_f4c_all6_ep04/` |
 | Exp F4d | 数据量单变量消融：`decoder_last2`, **`random1`**（1 条/图，125 步，最优 `4:0.6` / 默认 `3:1.0`） | 40.10 / 39.47 | 40.10 / 39.47 | 0.992 | 9.89 | 1 / 0 | `runs/yifan_florence_f4d_last2_random1/` |
 | Exp F5a | 经典贪心基线 SCST（负优势熵坍缩对照：`K=2, T=0.85, lr=5e-6`） | 38.4668 | 38.4668 | 0.989 | 10.10 | 2 / 0 | `runs/yifan_florence_f5a_scst_last2/` |
-| **Exp F5b** | **零均值 RLOO/GRPO 序列微调（`K=4, T=0.6, lr=2e-6, KL=0.1`，最优 `3:0.8` / 默认 `3:1.0`）** | **41.0938** / 40.81 | **41.0938** / 40.81 | **1.000** | 10.39 | **0 / 0** | `runs/yifan_florence_f5b_rloo_last2/` |
+| **Exp F5b** | **零均值 RLOO/GRPO 序列微调（`K=4, T=0.6, lr=2e-6, KL=0.1`，最优 `3:0.8` / 默认 `3:1.0`）** | **41.0938** / 40.81 | **41.0938** / 40.81 | **1.000** | 10.39 | **0 / 0** | `runs/yifan_florence_f5b_rloo_last2/`（测试集提交见 `runs/yifan_florence_final_submission/submission.csv`） |
 | **Exp F6** | **独立三种子复核（`seed=42/43/44` 完整 `FP32 MLE → RLOO/GRPO`）均值 ± 标准差** | **40.79 ± 0.40** *(直推 40.80 ± 0.33)* | **40.79 ± 0.40** *(直推 40.80 ± 0.33)* | **1.000** | 10.47 | **0 / 0** | `runs/yifan_florence_f6_*`、`runs/yifan_florence_final_submission/` |
 
 ---
@@ -271,4 +283,4 @@
     - 命令：`.venv/florence/bin/python train_florence_exp.py --train-scope decoder_last2 --eval-weights runs/yifan_florence_f5b_rloo_last2/trainable_weights.safetensors --num-beams 3 --length-penalty 0.8 --verify-direct --save-test --out runs/yifan_florence_final_submission`
     - 产物：`runs/yifan_florence_final_submission/submission.csv`（恰有 `image_id,caption` 两列、500 行非空、ID 与顺序与官方 `sample_submission.csv` 逐行一致，端到端推理耗时 `64.6 s`）；
     - 质量体检：测试集三词重复 = **`0 / 500`**、相邻重复词 = **`0 / 500`**、前缀半词截断 = **`0 / 500`**。
-  - 总结可视化：`runs/yifan_florence_final_submission/florence_optimization_summary.png`（绘图脚本 `plot_florence_summary.py`，含 3 种子误差棒优化路径与 F5a/F5b 强化对齐机理对照）。
+  - 总结可视化：`runs/yifan_florence_final_submission/learning_curves_florence_summary.png`（绘图脚本 `plot_florence_summary.py`，含 3 种子误差棒优化路径与 F5a/F5b 强化对齐机理对照）。

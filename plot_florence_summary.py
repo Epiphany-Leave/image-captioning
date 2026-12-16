@@ -148,7 +148,7 @@ def main():
     ax2.spines["right"].set_visible(False)
 
     plt.tight_layout()
-    out_path = Path("runs/yifan_florence_final_submission/florence_optimization_summary.png")
+    out_path = Path("runs/yifan_florence_final_submission/learning_curves_florence_summary.png")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=180)
     plt.close(fig)
