@@ -16,7 +16,8 @@
 | GIT-base 最佳单模（Y4a，复用 Y1b 权重） | 36.75 | 176.62 M | 105.00 M（59.4%） | 337 MiB | 一个模型，解码设置优化 |
 | Florence-2-base-ft，零样本 | 31.18 | 231.44 M | 0 | 441 MiB | 一次单模型解码 |
 | BLIP + 两套 GIT 权重融合（Y5） | 38.03 | 600.65 M（分别计权重） | 不额外训练；复用三个已训练检查点 | 1,146 MiB（分别计权重） | 三套权重各自产生候选，再按句子共识选一句 |
-| **Florence-2-base-ft，微调末两层** | **39.46** | **231.44 M** | **18.90 M（8.2%）** | **441 MiB** | **一次单模型解码** |
+| Florence-2-base-ft，微调末两层基线（BF16, `3:1.0`） | 39.46 | 231.44 M | 18.90 M（8.2%） | 441 MiB | 一次单模型解码 |
+| **Florence-2-base-ft，纯 FP32 + RLOO + `3:0.8`（F5b / F6）** | **41.09** *(3 种子直推 40.80 ± 0.33)* | **231.44 M** | **18.90 M（8.2%）** | **441 MiB** | **一次单模型解码（零额外推理开销）** |
 
 - **推理总参数**包括冻结层；只更新 8.2% 不会让推理只加载 8.2%。**FP16 理论占用**为参数量 × 2 字节，不含激活、生成缓存、框架开销，也不是实测峰值显存或下载体积。
 - **融合**的 600.65 M 是分别运行三套权重时的参数规模合计，不是去重后的存储量，也不是必须同时放在显存的大小。可以依次运行并缓存候选；即便 CPU 选句本身不重，前面的多模型生成仍要付出成本。
@@ -35,8 +36,8 @@ Florence 权重更少，却在本次单次生成小测中约慢 28%，PyTorch �
 
 ## 如何选
 
-- **以本次作业的效果和部署简洁性为主：选微调 Florence。** 单模型本地分数最高，比融合高 1.43 分，且无需生成、管理三套候选。与历史 BLIP-A200 更新的参数量相同，不是靠放大模型或多模型叠加。对 GIT 最佳单模，Florence 多约 31% 总参数、涨 2.71 BLEU-4，但只更新约 18% 的参数量（18.90 M 对 105.00 M）。
+- **以本次作业的效果和部署简洁性为主：选微调 Florence（最终推荐 F5b RLOO 版）。** 基础微调版（`39.46`）已比 601M 三模型融合高 `1.43` 分；在此基础上叠加纯 FP32 训练、解码长度惩罚（`lp=0.8`）与零均值 RLOO 序列对齐后（[F0–F6 日志](YIFAN_FLORENCE_EXPERIMENTS.md)），单模型进一步提至 **`41.09`**（3 种子无缓存直推均值 **`40.80 ± 0.33`**），且推理阶段**不增加任何参数、显存或前向次数**。与历史 BLIP-A200 更新的参数量相同，对 GIT 最佳单模仅更新约 18% 的参数量（18.90 M 对 105.00 M）。
 - **更看重权重体积：选 GIT。** 最佳 GIT 单模的参数比 Florence 少约 24%，权重理论占用约 337 MiB，分数仍有 36.75。参数少不等于已证明端到端更快。
 - **更看重讲清原理：保留 ResNet50 + LSTM，并用 BLIP-A200 做历史对照。** 前者最小的神经网络方案，可以解释冻结特征、注意力和自回归；后者便于对比相同数量的可训练参数和不同训练流程。融合保留为有意义的候选互补实验，不作为最终默认。
 
-来源：[BLIP 参数及训练记录](../runs/blip_steps_a/metrics.json)、[Florence 训练参数](../runs/florence_last2_seed42/training.json)、[组员 GIT / LSTM / 融合记录](https://github.com/EVENYYF/image-captioning/tree/e5a286cef47f2cced5f4feb8b9e0573fd3ef9582/runs)。LSTM 的 30.18 M 由 [ResNet50](https://docs.pytorch.org/vision/main/models/generated/torchvision.models.resnet50.html)去掉分类头后的 23.51 M 加上实验记录的 6.68 M 解码器得出。CLIP 的参数量 151.28 M 由 [ViT-B/32 固定配置](https://huggingface.co/openai/clip-vit-base-patch32/blob/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268/config.json)实例化计数；A200 去重复行不包含 CLIP，这个额外评分流程只在其单列方案中计算。
+来源：[BLIP 参数及训练记录](../runs/blip_steps_a/metrics.json)、[Florence 基础训练参数](../runs/florence_last2_seed42/training.json)、[Florence F0–F6 优化记录](YIFAN_FLORENCE_EXPERIMENTS.md)、[GIT / LSTM / 融合归档记录](YIFAN_EXPERIMENTS.md)。LSTM 的 30.18 M 由 [ResNet50](https://docs.pytorch.org/vision/main/models/generated/torchvision.models.resnet50.html)去掉分类头后的 23.51 M 加上实验记录的 6.68 M 解码器得出。CLIP 的参数量 151.28 M 由 [ViT-B/32 固定配置](https://huggingface.co/openai/clip-vit-base-patch32/blob/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268/config.json)实例化计数；A200 去重复行不包含 CLIP，这个额外评分流程只在其单列方案中计算。
