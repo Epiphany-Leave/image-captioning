@@ -1,0 +1,59 @@
+{
+  "model": "microsoft/git-base-coco",
+  "model_revision": "a13141da42abd4a8cbf283601a8104265f537cee",
+  "device": "mps",
+  "train_scope": "decoder_proj",
+  "trainable_vision_blocks": [],
+  "trainable_parameters": 90819642,
+  "total_parameters": 176619066,
+  "caption_mode": "all5",
+  "epochs": 1,
+  "batch_size": 8,
+  "grad_accum": 2,
+  "effective_batch_size": 16,
+  "lr": 1e-05,
+  "vision_lr_scale": 0.2,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.15,
+  "label_smoothing": 0.1,
+  "seed": 42,
+  "num_beams": 4,
+  "length_penalty": 0.6,
+  "no_repeat_ngram_size": 3,
+  "num_return_sequences": 4,
+  "eval_dtype": "fp16",
+  "bleu_signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "best_epoch": 1,
+  "best_val_bleu4_raw": 31.9925,
+  "best_val_bleu4_fmt": 36.0433,
+  "best_eval_detail": {
+    "bleu_signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "raw": {
+      "bleu_4": 31.9925,
+      "bp": 0.9934,
+      "mean_tokens": 10.042,
+      "precisions": [
+        75.68,
+        43.44,
+        24.77,
+        13.21
+      ],
+      "repeated_trigrams": 0
+    },
+    "capitalized_and_period": {
+      "bleu_4": 36.0433,
+      "bp": 0.9934,
+      "mean_tokens": 10.042,
+      "precisions": [
+        78.81,
+        48.86,
+        28.65,
+        15.71
+      ]
+    }
+  },
+  "final_epoch_val_bleu4_raw": 31.9925,
+  "final_epoch_val_bleu4_fmt": 36.0433,
+  "total_seconds": 911.2,
+  "test_seconds": 253.2
+}

@@ -1,0 +1,73 @@
+{
+  "checkpoint": "florence-community/Florence-2-base-ft@0b03b6f15a4a211370fb204aee4e7dd48887ea37",
+  "split_sha256": "363ae442956b840e4fbdfdcc6e1545ae5681ee104e0296502aa92f455d6d8c09",
+  "device": "mps",
+  "device_name": "Apple Silicon MPS",
+  "pytorch": "2.11.0",
+  "transformers": "5.8.0",
+  "train_scope": "decoder_last2",
+  "decode": {
+    "task": "<CAPTION>",
+    "num_beams": 3,
+    "length_penalty": 1.0,
+    "no_repeat_ngram_size": 0,
+    "max_new_tokens": 32
+  },
+  "training": {
+    "caption_mode": "all5",
+    "epochs": 1.0,
+    "total_steps": 625,
+    "effective_batch": 16,
+    "microbatch": 8,
+    "lr": 3e-05,
+    "warmup_ratio": 0.1,
+    "label_smoothing": 0.1,
+    "weight_decay": 0.01,
+    "seed": 42,
+    "trainable_params": 18903552,
+    "total_params": 231443968,
+    "train_cache_seconds": 286.9,
+    "train_seconds": 244.33,
+    "loss_first50": 3.3868,
+    "loss_last50": 2.9997,
+    "grad_mean": 3.0743,
+    "grad_max": 5.2022,
+    "best_step": 250
+  },
+  "validation": {
+    "signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "raw": {
+      "bleu4": 40.1985,
+      "bp": 1.0,
+      "mean_tokens": 10.842,
+      "precisions": [
+        82.77,
+        53.75,
+        32.37,
+        18.13
+      ]
+    },
+    "formatted": {
+      "bleu4": 40.1985,
+      "bp": 1.0,
+      "mean_tokens": 10.842,
+      "precisions": [
+        82.77,
+        53.75,
+        32.37,
+        18.13
+      ]
+    },
+    "repeated_trigrams": 0,
+    "adjacent_repeats": 0,
+    "prefix_truncations": 0,
+    "raw_vs_fmt_diffs": 0
+  },
+  "sweep": null,
+  "direct_verification": {
+    "exact_matches_vs_cached": 490,
+    "direct_fmt_bleu4": 40.1224,
+    "direct_seconds": 65.5
+  },
+  "test_audit": null
+}

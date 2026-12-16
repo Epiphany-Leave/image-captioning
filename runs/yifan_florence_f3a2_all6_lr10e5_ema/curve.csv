@@ -1,0 +1,3 @@
+step,train_loss_recent50,val_bleu4_raw,val_bleu4_fmt,bp,mean_tokens,rep3
+250,3.0992,40.4308,40.4308,1.0,10.924,0
+500,3.0038,38.9155,38.9155,1.0,10.984,0

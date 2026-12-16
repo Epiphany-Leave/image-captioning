@@ -1,0 +1,579 @@
+{
+  "bleu_signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "results": {
+    "single_blip_a200_dedup": {
+      "raw": {
+        "bleu_4": 27.5043,
+        "bp": 0.9017,
+        "mean_tokens": 8.542,
+        "precisions": [
+          73.28,
+          42.22,
+          23.78,
+          11.76
+        ],
+        "repeated_trigrams": 0
+      },
+      "capitalized_and_period": {
+        "bleu_4": 35.0026,
+        "bp": 0.9628,
+        "mean_tokens": 9.542,
+        "precisions": [
+          79.14,
+          47.81,
+          28.93,
+          15.96
+        ]
+      }
+    },
+    "single_git_base_top1": {
+      "raw": {
+        "bleu_4": 32.5509,
+        "bp": 1.0,
+        "mean_tokens": 10.346,
+        "precisions": [
+          75.8,
+          43.18,
+          24.95,
+          13.75
+        ],
+        "repeated_trigrams": 0
+      },
+      "capitalized_and_period": {
+        "bleu_4": 36.6381,
+        "bp": 1.0,
+        "mean_tokens": 10.346,
+        "precisions": [
+          79.06,
+          48.23,
+          28.88,
+          16.36
+        ]
+      }
+    },
+    "mbr_git_only_self": {
+      "raw": {
+        "bleu_4": 32.0246,
+        "bp": 1.0,
+        "mean_tokens": 10.906,
+        "precisions": [
+          74.64,
+          42.58,
+          24.55,
+          13.48
+        ],
+        "repeated_trigrams": 0
+      },
+      "capitalized_and_period": {
+        "bleu_4": 35.9549,
+        "bp": 1.0,
+        "mean_tokens": 10.906,
+        "precisions": [
+          78.09,
+          47.39,
+          28.39,
+          15.91
+        ]
+      },
+      "picked_from_git": 500,
+      "picked_from_blip": 0
+    },
+    "mbr_equal_50_50": {
+      "raw": {
+        "bleu_4": 30.9775,
+        "bp": 0.9863,
+        "mean_tokens": 10.134,
+        "precisions": [
+          74.13,
+          42.24,
+          24.37,
+          12.76
+        ],
+        "repeated_trigrams": 0
+      },
+      "capitalized_and_period": {
+        "bleu_4": 36.1018,
+        "bp": 1.0,
+        "mean_tokens": 10.578,
+        "precisions": [
+          78.62,
+          47.46,
+          28.7,
+          15.86
+        ]
+      },
+      "picked_from_git": 278,
+      "picked_from_blip": 222
+    },
+    "mbr_prior_60_40": {
+      "raw": {
+        "bleu_4": 32.0043,
+        "bp": 1.0,
+        "mean_tokens": 10.73,
+        "precisions": [
+          74.76,
+          42.77,
+          24.77,
+          13.25
+        ],
+        "repeated_trigrams": 0
+      },
+      "capitalized_and_period": {
+        "bleu_4": 36.2295,
+        "bp": 1.0,
+        "mean_tokens": 10.866,
+        "precisions": [
+          78.48,
+          47.76,
+          28.69,
+          16.02
+        ]
+      },
+      "picked_from_git": 432,
+      "picked_from_blip": 68
+    },
+    "mbr_prior_65_35": {
+      "raw": {
+        "bleu_4": 32.605,
+        "bp": 1.0,
+        "mean_tokens": 10.838,
+        "precisions": [
+          75.18,
+          43.44,
+          25.3,
+          13.68
+        ],
+        "repeated_trigrams": 0
+      },
+      "capitalized_and_period": {
+        "bleu_4": 36.9197,
+        "bp": 1.0,
+        "mean_tokens": 10.886,
+        "precisions": [
+          78.8,
+          48.47,
+          29.42,
+          16.54
+        ]
+      },
+      "picked_from_git": 476,
+      "picked_from_blip": 24
+    },
+    "mbr_prior_70_30": {
+      "raw": {
+        "bleu_4": 32.3715,
+        "bp": 1.0,
+        "mean_tokens": 10.846,
+        "precisions": [
+          75.03,
+          43.29,
+          25.07,
+          13.48
+        ],
+        "repeated_trigrams": 0
+      },
+      "capitalized_and_period": {
+        "bleu_4": 36.5663,
+        "bp": 1.0,
+        "mean_tokens": 10.868,
+        "precisions": [
+          78.62,
+          48.24,
+          29.12,
+          16.19
+        ]
+      },
+      "picked_from_git": 489,
+      "picked_from_blip": 11
+    },
+    "mbr_prior_75_25": {
+      "raw": {
+        "bleu_4": 32.2731,
+        "bp": 1.0,
+        "mean_tokens": 10.9,
+        "precisions": [
+          74.86,
+          42.97,
+          24.9,
+          13.54
+        ],
+        "repeated_trigrams": 0
+      },
+      "capitalized_and_period": {
+        "bleu_4": 36.3237,
+        "bp": 1.0,
+        "mean_tokens": 10.902,
+        "precisions": [
+          78.35,
+          47.81,
+          28.82,
+          16.12
+        ]
+      },
+      "picked_from_git": 499,
+      "picked_from_blip": 1
+    },
+    "mbr_nested_5fold_cv": {
+      "raw": {
+        "bleu_4": 32.605,
+        "bp": 1.0,
+        "mean_tokens": 10.838,
+        "precisions": [
+          75.18,
+          43.44,
+          25.3,
+          13.68
+        ],
+        "repeated_trigrams": 0
+      },
+      "capitalized_and_period": {
+        "bleu_4": 36.9197,
+        "bp": 1.0,
+        "mean_tokens": 10.886,
+        "precisions": [
+          78.8,
+          48.47,
+          29.42,
+          16.54
+        ]
+      },
+      "chosen_config_per_fold": [
+        "mbr_prior_65_35",
+        "mbr_prior_65_35",
+        "mbr_prior_65_35",
+        "mbr_prior_65_35",
+        "mbr_prior_65_35"
+      ]
+    }
+  },
+  "paired_bootstrap_10000_fmt": {
+    "git_vs_blip_fmt": {
+      "delta_bleu_4": 1.6355,
+      "paired_95_interval": [
+        -0.6558,
+        3.834
+      ],
+      "prob_a_better_than_b": 0.9187
+    },
+    "mbr_50_50_vs_git_fmt": {
+      "delta_bleu_4": -0.5362,
+      "paired_95_interval": [
+        -2.1346,
+        1.0932
+      ],
+      "prob_a_better_than_b": 0.2665
+    },
+    "mbr_65_35_vs_git_fmt": {
+      "delta_bleu_4": 0.2816,
+      "paired_95_interval": [
+        -0.7104,
+        1.4134
+      ],
+      "prob_a_better_than_b": 0.7181
+    },
+    "mbr_nested_vs_git_fmt": {
+      "delta_bleu_4": 0.2816,
+      "paired_95_interval": [
+        -0.7104,
+        1.4134
+      ],
+      "prob_a_better_than_b": 0.7181
+    },
+    "mbr_nested_vs_blip_fmt": {
+      "delta_bleu_4": 1.9171,
+      "paired_95_interval": [
+        -0.1508,
+        4.0264
+      ],
+      "prob_a_better_than_b": 0.9661
+    }
+  },
+  "complementarity_diagnostics": {
+    "diagnostic_only_note": "Reference-assisted upper bounds for complementarity diagnosis only; never used for selection.",
+    "git_top4_oracle_fmt_bleu4": 45.0258,
+    "blip_plus_git_oracle_fmt_bleu4": 51.6935,
+    "head_to_head_top1_formatted": {
+      "git_wins": 240,
+      "blip_wins": 235,
+      "ties": 25
+    }
+  },
+  "git_apostrophe_space_count": {
+    "val_500": 2,
+    "test_500": 0
+  },
+  "test_mbr_config": {
+    "selected_by_nested_cv_majority": "mbr_prior_65_35",
+    "w_git": 0.65,
+    "test_picked_from_git": 477,
+    "test_picked_from_blip": 23
+  },
+  "worst_12_git_val": [
+    {
+      "image_id": "1449370354_380c4123c9.jpg",
+      "git_fmt": "A boy in a green shirt and orange shorts is running with a black dog.",
+      "blip_fmt": "A group of children play in a park.",
+      "mbr_65_35_fmt": "A boy in a green shirt and orange shorts is running with a black dog.",
+      "mbr_source": "git_rank1",
+      "sbleu_git_fmt": 3.25,
+      "sbleu_blip_fmt": 6.27,
+      "diff_git_minus_blip": -3.03,
+      "ref_0": "Kids running across the grass.",
+      "ref_1": "Three young boys are running on grass."
+    },
+    {
+      "image_id": "261490838_2f3ac98b12.jpg",
+      "git_fmt": "A gray dog is jumping in the air with a yellow flower in its mouth.",
+      "blip_fmt": "A dog is running through a field of yellow flowers.",
+      "mbr_65_35_fmt": "A gray dog is jumping in the air with a yellow flower in its mouth.",
+      "mbr_source": "git_rank1",
+      "sbleu_git_fmt": 4.11,
+      "sbleu_blip_fmt": 47.42,
+      "diff_git_minus_blip": -43.3,
+      "ref_0": "A dog chases a deer into the woods.",
+      "ref_1": "A dog chases a deer on a field with yellow flowers."
+    },
+    {
+      "image_id": "2221818690_9003756d33.jpg",
+      "git_fmt": "Two men with headphones are standing in front of a banner.",
+      "blip_fmt": "A man in a white shirt.",
+      "mbr_65_35_fmt": "Two men with headphones are standing in front of a banner.",
+      "mbr_source": "git_rank1",
+      "sbleu_git_fmt": 4.79,
+      "sbleu_blip_fmt": 17.29,
+      "diff_git_minus_blip": -12.5,
+      "ref_0": "A clown blowing a whistle.",
+      "ref_1": "A man with his face painted white is blowing a whistle."
+    },
+    {
+      "image_id": "2597737483_6518a230e4.jpg",
+      "git_fmt": "A young boy in a white shirt is playing on a playground.",
+      "blip_fmt": "A young boy is sliding down a slide.",
+      "mbr_65_35_fmt": "A young boy in a white shirt is playing on a slide.",
+      "mbr_source": "git_rank2",
+      "sbleu_git_fmt": 4.83,
+      "sbleu_blip_fmt": 57.04,
+      "diff_git_minus_blip": -52.2,
+      "ref_0": "A boy goes down a slide.",
+      "ref_1": "A boy wearing a t-shirt with the American flag , goes down a slide with his arms flung out."
+    },
+    {
+      "image_id": "1347519824_e402241e4f.jpg",
+      "git_fmt": "Two women stand in front of a window.",
+      "blip_fmt": "A group of people standing in a train car.",
+      "mbr_65_35_fmt": "Two women stand in front of a window.",
+      "mbr_source": "git_rank1",
+      "sbleu_git_fmt": 5.11,
+      "sbleu_blip_fmt": 11.18,
+      "diff_git_minus_blip": -6.07,
+      "ref_0": "A few girls with green foam statue of liberty hats on a train",
+      "ref_1": "Some young adults are wearing green foam statute of liberty crowns."
+    },
+    {
+      "image_id": "207584893_63e73c5c28.jpg",
+      "git_fmt": "Two people are standing on the beach with a yellow kite.",
+      "blip_fmt": "A man is flying a kite on the beach.",
+      "mbr_65_35_fmt": "Two people are standing on the beach with a green kite.",
+      "mbr_source": "git_rank2",
+      "sbleu_git_fmt": 5.3,
+      "sbleu_blip_fmt": 5.94,
+      "diff_git_minus_blip": -0.64,
+      "ref_0": "A person in a hang-glider.",
+      "ref_1": "A person on a beach in a green hang glider."
+    },
+    {
+      "image_id": "2085078076_b9db242d21.jpg",
+      "git_fmt": "A little boy is standing in the mud.",
+      "blip_fmt": "A young boy is standing in the sand with a cell in his hand.",
+      "mbr_65_35_fmt": "A little boy in a brown shirt is standing in the mud.",
+      "mbr_source": "git_rank2",
+      "sbleu_git_fmt": 5.35,
+      "sbleu_blip_fmt": 19.56,
+      "diff_git_minus_blip": -14.22,
+      "ref_0": "A small boy standing near muddy water with something in his hand while someone beside him washes clothing in buckets.",
+      "ref_1": "A young black child stands on the edge of a body of water near buckets."
+    },
+    {
+      "image_id": "2094323311_27d58b1513.jpg",
+      "git_fmt": "A man and a dog are looking at each other.",
+      "blip_fmt": "A man wearing a green shirt.",
+      "mbr_65_35_fmt": "A man and a dog are looking at each other.",
+      "mbr_source": "git_rank1",
+      "sbleu_git_fmt": 5.6,
+      "sbleu_blip_fmt": 12.41,
+      "diff_git_minus_blip": -6.81,
+      "ref_0": "A dog places his head on a man 's face.",
+      "ref_1": "A dog snuggles with a man in sunglasses."
+    },
+    {
+      "image_id": "2101808682_0d66ef4a08.jpg",
+      "git_fmt": "A woman in a green jacket holding a pigeon.",
+      "blip_fmt": "A woman in a green coat is feeding a bird.",
+      "mbr_65_35_fmt": "A woman in a green jacket is holding a pigeon.",
+      "mbr_source": "git_rank2",
+      "sbleu_git_fmt": 5.93,
+      "sbleu_blip_fmt": 4.67,
+      "diff_git_minus_blip": 1.26,
+      "ref_0": "A boy being swarmed by pigeons , marble building in the background.",
+      "ref_1": "A boy is surrounded by pigeons."
+    },
+    {
+      "image_id": "2353102255_67d9d2e40a.jpg",
+      "git_fmt": "Two dogs are playing with a yellow ball.",
+      "blip_fmt": "A black and brown dog.",
+      "mbr_65_35_fmt": "Two dogs are playing with a yellow ball.",
+      "mbr_source": "git_rank1",
+      "sbleu_git_fmt": 6.03,
+      "sbleu_blip_fmt": 67.32,
+      "diff_git_minus_blip": -61.28,
+      "ref_0": "A large dog stands over a smaller dog who has its mouth open.",
+      "ref_1": "A small black and brown dog growls at a larger black and brown dog."
+    },
+    {
+      "image_id": "2429212017_77fc107699.jpg",
+      "git_fmt": "A boy and a girl are playing with goats.",
+      "blip_fmt": "A boy and a girl play with goats in a yard.",
+      "mbr_65_35_fmt": "A boy and a girl are playing with goats.",
+      "mbr_source": "git_rank1",
+      "sbleu_git_fmt": 6.57,
+      "sbleu_blip_fmt": 16.11,
+      "diff_git_minus_blip": -9.54,
+      "ref_0": "The children in the scene are in a petting zoo and are acting like a duck or chicken.",
+      "ref_1": "Two children play in a yard with farm animals."
+    },
+    {
+      "image_id": "2578161080_e007c9177a.jpg",
+      "git_fmt": "A group of people stand on a sidewalk.",
+      "blip_fmt": "A group of people walking down a sidewalk.",
+      "mbr_65_35_fmt": "A group of people stand on a sidewalk.",
+      "mbr_source": "git_rank1",
+      "sbleu_git_fmt": 6.74,
+      "sbleu_blip_fmt": 6.74,
+      "diff_git_minus_blip": 0.0,
+      "ref_0": "Four men are standing outside in front of a fence.",
+      "ref_1": "Four people are looking through a fence."
+    }
+  ],
+  "top_10_blip_rescues_over_git": [
+    {
+      "image_id": "2196284168_76417efbec.jpg",
+      "git_fmt": "A baby in a yellow shirt is being held by a person.",
+      "blip_fmt": "A baby in a high chair.",
+      "mbr_65_35_fmt": "A baby in a yellow shirt is being held by a person.",
+      "mbr_source": "git_rank1",
+      "sbleu_git_fmt": 22.13,
+      "sbleu_blip_fmt": 100.0,
+      "diff_git_minus_blip": -77.87,
+      "ref_0": "A baby boy sucks on the sweater arm of the woman holding him.",
+      "ref_1": "A baby in a green bib with arms around him."
+    },
+    {
+      "image_id": "1206506157_c7956accd5.jpg",
+      "git_fmt": "Two dogs are fighting over a stick in the grass.",
+      "blip_fmt": "Two dogs are playing in the grass.",
+      "mbr_65_35_fmt": "Two dogs are fighting over a stick in the grass.",
+      "mbr_source": "git_rank1",
+      "sbleu_git_fmt": 36.13,
+      "sbleu_blip_fmt": 100.0,
+      "diff_git_minus_blip": -63.87,
+      "ref_0": "Dogs fight in grass over toy.",
+      "ref_1": "On grass , two brown dogs tussle for orange toy."
+    },
+    {
+      "image_id": "2353102255_67d9d2e40a.jpg",
+      "git_fmt": "Two dogs are playing with a yellow ball.",
+      "blip_fmt": "A black and brown dog.",
+      "mbr_65_35_fmt": "Two dogs are playing with a yellow ball.",
+      "mbr_source": "git_rank1",
+      "sbleu_git_fmt": 6.03,
+      "sbleu_blip_fmt": 67.32,
+      "diff_git_minus_blip": -61.28,
+      "ref_0": "A large dog stands over a smaller dog who has its mouth open.",
+      "ref_1": "A small black and brown dog growls at a larger black and brown dog."
+    },
+    {
+      "image_id": "257588281_39e1c9d929.jpg",
+      "git_fmt": "Two dogs run through the water.",
+      "blip_fmt": "A brown dog is running through the water with a stick in its mouth.",
+      "mbr_65_35_fmt": "A brown dog is running through the water with a stick in its mouth.",
+      "mbr_source": "blip_rank1",
+      "sbleu_git_fmt": 36.74,
+      "sbleu_blip_fmt": 97.85,
+      "diff_git_minus_blip": -61.11,
+      "ref_0": "A black dog chases a brown dog with a stick through the water.",
+      "ref_1": "A brown dog is running through water with a stick in its mouth."
+    },
+    {
+      "image_id": "1923476156_e20976b32d.jpg",
+      "git_fmt": "A white dog is walking down the street.",
+      "blip_fmt": "A white dog on a leash.",
+      "mbr_65_35_fmt": "A white dog is walking down the street.",
+      "mbr_source": "git_rank1",
+      "sbleu_git_fmt": 20.16,
+      "sbleu_blip_fmt": 80.67,
+      "diff_git_minus_blip": -60.51,
+      "ref_0": "A fluffy white dog on a leash with its owner riding a bike.",
+      "ref_1": "A person on a bike has a white dog on a leash."
+    },
+    {
+      "image_id": "2372572028_53b76104a9.jpg",
+      "git_fmt": "A child in a blue jacket is riding a red tractor.",
+      "blip_fmt": "A little boy in a red toy car.",
+      "mbr_65_35_fmt": "A little boy in a blue jacket is riding a red tractor.",
+      "mbr_source": "git_rank2",
+      "sbleu_git_fmt": 27.87,
+      "sbleu_blip_fmt": 86.94,
+      "diff_git_minus_blip": -59.08,
+      "ref_0": "A boy climbs into his toy car.",
+      "ref_1": "A child climbs into a go-kart."
+    },
+    {
+      "image_id": "2356664078_4b1e6e465d.jpg",
+      "git_fmt": "Two dogs are playing in a field.",
+      "blip_fmt": "Three dogs running in a field.",
+      "mbr_65_35_fmt": "Two dogs are playing in a field.",
+      "mbr_source": "git_rank1",
+      "sbleu_git_fmt": 41.11,
+      "sbleu_blip_fmt": 100.0,
+      "diff_git_minus_blip": -58.89,
+      "ref_0": "Three dogs are running side by side on the grass.",
+      "ref_1": "Three dogs , one Rottweiler with a tennis ball in its mouth , one Irish Setter and one Corgi are running in field."
+    },
+    {
+      "image_id": "1904112245_549e47c8aa.jpg",
+      "git_fmt": "A dog is standing on a fallen tree.",
+      "blip_fmt": "A dog in the woods.",
+      "mbr_65_35_fmt": "A dog is standing on a fallen tree.",
+      "mbr_source": "git_rank1",
+      "sbleu_git_fmt": 36.56,
+      "sbleu_blip_fmt": 90.36,
+      "diff_git_minus_blip": -53.8,
+      "ref_0": "A dog in the forest.",
+      "ref_1": "A dog standing on a log in a forest."
+    },
+    {
+      "image_id": "2602679255_785b851b46.jpg",
+      "git_fmt": "A woman rides a bicycle.",
+      "blip_fmt": "A woman in a costume rides a bike.",
+      "mbr_65_35_fmt": "A woman in a costume rides a bike.",
+      "mbr_source": "blip_rank1",
+      "sbleu_git_fmt": 14.72,
+      "sbleu_blip_fmt": 67.56,
+      "diff_git_minus_blip": -52.84,
+      "ref_0": "A female on a bike is wearing black wings , and a metal halo , while others walk by.",
+      "ref_1": "A girls in a strange outfit rides her bike."
+    },
+    {
+      "image_id": "2597737483_6518a230e4.jpg",
+      "git_fmt": "A young boy in a white shirt is playing on a playground.",
+      "blip_fmt": "A young boy is sliding down a slide.",
+      "mbr_65_35_fmt": "A young boy in a white shirt is playing on a slide.",
+      "mbr_source": "git_rank2",
+      "sbleu_git_fmt": 4.83,
+      "sbleu_blip_fmt": 57.04,
+      "diff_git_minus_blip": -52.2,
+      "ref_0": "A boy goes down a slide.",
+      "ref_1": "A boy wearing a t-shirt with the American flag , goes down a slide with his arms flung out."
+    }
+  ]
+}

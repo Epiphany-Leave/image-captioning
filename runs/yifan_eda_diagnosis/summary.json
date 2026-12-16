@@ -1,0 +1,978 @@
+{
+  "bleu_signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "images": {
+    "labeled_2500": {
+      "count": 2500,
+      "corrupt_count": 0,
+      "corrupt_examples": [],
+      "modes": {
+        "RGB": 2500
+      },
+      "width_min_med_max": [
+        200,
+        500,
+        500
+      ],
+      "height_min_med_max": [
+        167,
+        375,
+        500
+      ],
+      "ratio_min_med_max": [
+        0.4,
+        1.333,
+        2.994
+      ],
+      "landscape_pct": 69.0,
+      "portrait_pct": 29.88,
+      "square_pct": 1.12
+    },
+    "test_500": {
+      "count": 500,
+      "corrupt_count": 0,
+      "corrupt_examples": [],
+      "modes": {
+        "RGB": 500
+      },
+      "width_min_med_max": [
+        200,
+        500,
+        500
+      ],
+      "height_min_med_max": [
+        177,
+        375,
+        500
+      ],
+      "ratio_min_med_max": [
+        0.4,
+        1.333,
+        2.825
+      ],
+      "landscape_pct": 66.8,
+      "portrait_pct": 31.8,
+      "square_pct": 1.4
+    },
+    "exact_md5_duplicate_groups": []
+  },
+  "caption_style": {
+    "train_10000": {
+      "total_captions": 10000,
+      "starts_upper_pct": 92.75,
+      "starts_lower_pct": 7.25,
+      "ends_space_period_pct": 90.16,
+      "ends_tight_period_pct": 0.0,
+      "ends_other_punct_pct": 0.08,
+      "ends_no_punct_pct": 9.69,
+      "word_len_mean": 10.91,
+      "word_len_std": 3.8,
+      "word_len_quantiles_p10_p50_p90_max": [
+        6,
+        10,
+        16,
+        33
+      ],
+      "bleu13a_tok_len_mean": 11.87,
+      "bleu13a_tok_len_median": 11.0
+    },
+    "val_2500": {
+      "total_captions": 2500,
+      "starts_upper_pct": 92.84,
+      "starts_lower_pct": 7.16,
+      "ends_space_period_pct": 91.88,
+      "ends_tight_period_pct": 0.0,
+      "ends_other_punct_pct": 0.0,
+      "ends_no_punct_pct": 8.12,
+      "word_len_mean": 10.85,
+      "word_len_std": 3.83,
+      "word_len_quantiles_p10_p50_p90_max": [
+        6,
+        10,
+        16,
+        37
+      ],
+      "bleu13a_tok_len_mean": 11.82,
+      "bleu13a_tok_len_median": 11.0
+    },
+    "train_vocab_size": 4373,
+    "train_top15_opening_bigrams": [
+      [
+        "a man",
+        1100
+      ],
+      [
+        "a dog",
+        475
+      ],
+      [
+        "a young",
+        465
+      ],
+      [
+        "a boy",
+        407
+      ],
+      [
+        "a woman",
+        393
+      ],
+      [
+        "a black",
+        346
+      ],
+      [
+        "a little",
+        319
+      ],
+      [
+        "a girl",
+        285
+      ],
+      [
+        "two dogs",
+        254
+      ],
+      [
+        "a brown",
+        246
+      ],
+      [
+        "a child",
+        216
+      ],
+      [
+        "a person",
+        206
+      ],
+      [
+        "a group",
+        191
+      ],
+      [
+        "a small",
+        170
+      ],
+      [
+        "a white",
+        136
+      ]
+    ]
+  },
+  "stage_corpus_bleu": {
+    "blip_base_raw": {
+      "bleu_4": 18.4903,
+      "bp": 0.7304,
+      "precisions": [
+        74.55,
+        37.46,
+        18.51,
+        7.95
+      ],
+      "mean_tokens": 6.398,
+      "ref_mean_tokens": 8.408
+    },
+    "blip_base_fmt": {
+      "bleu_4": 26.2506,
+      "bp": 0.8427,
+      "precisions": [
+        79.89,
+        43.01,
+        22.82,
+        12.01
+      ],
+      "mean_tokens": 7.398,
+      "ref_mean_tokens": 8.664
+    },
+    "a200_default_raw": {
+      "bleu_4": 27.2984,
+      "bp": 0.9198,
+      "precisions": [
+        71.63,
+        41.1,
+        23.16,
+        11.38
+      ],
+      "mean_tokens": 8.728,
+      "ref_mean_tokens": 9.458
+    },
+    "a200_dedup_raw": {
+      "bleu_4": 27.5043,
+      "bp": 0.9017,
+      "precisions": [
+        73.28,
+        42.22,
+        23.78,
+        11.76
+      ],
+      "mean_tokens": 8.542,
+      "ref_mean_tokens": 9.426
+    },
+    "a200_dedup_fmt": {
+      "bleu_4": 35.0026,
+      "bp": 0.9628,
+      "precisions": [
+        79.14,
+        47.81,
+        28.93,
+        15.96
+      ],
+      "mean_tokens": 9.542,
+      "ref_mean_tokens": 9.904
+    }
+  },
+  "human_leave_one_out_4ref": {
+    "bleu_4": 22.8281,
+    "bp": 1.0,
+    "precisions": [
+      67.27,
+      33.53,
+      16.15,
+      7.47
+    ],
+    "mean_tokens": 11.819,
+    "note": "Average of 5 leave-one-out human reference streams scored against the remaining 4 references (slightly stricter than 5-ref scoring)."
+  },
+  "a200_length_vs_refs_500val": {
+    "shorter_than_shortest_ref_count": 144,
+    "within_ref_range_count": 346,
+    "longer_than_longest_ref_count": 10,
+    "sbleu_fmt_below_15_count": 102,
+    "sbleu_fmt_above_50_count": 115
+  },
+  "suspicious_truncations": {
+    "val_500_count": 21,
+    "val_500_examples": [
+      {
+        "image_id": "1989145280_3b54452188.jpg",
+        "caption": "a woman in a black tank top is holding a cell",
+        "final_word": "cell",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "cellphone(21)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "1224851143_33bcdd299c.jpg",
+        "caption": "a little boy is eating something off of a spoon",
+        "final_word": "spoon",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "241347356_8a515555fd.jpg",
+        "caption": "a football player dives for a touchdown",
+        "final_word": "touchdown",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2373234213_4ebe9c4ee5.jpg",
+        "caption": "a young boy is jumping on a tram",
+        "final_word": "tram",
+        "train_word_count": 1,
+        "train_final_word_count": 1,
+        "prefix_candidates": [
+          "trampoline(37)"
+        ],
+        "reason": "rare_prefix_final_word"
+      },
+      {
+        "image_id": "1397295388_8a5b6b525d.jpg",
+        "caption": "a large group of people are standing in an airport",
+        "final_word": "airport",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "1030985833_b0902ea560.jpg",
+        "caption": "two black dogs playing with a red fris",
+        "final_word": "fris",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "frisbee(109)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2450486758_a66fd296ea.jpg",
+        "caption": "a man in a blue shirt is throwing a fris",
+        "final_word": "fris",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "frisbee(109)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "1479124077_17dcc0d5d7.jpg",
+        "caption": "a young boy jumps into the air to catch a fris",
+        "final_word": "fris",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "frisbee(109)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2328616978_fb21be2b87.jpg",
+        "caption": "a woman in a black dress and a white hat walks down the street with a black suitcase",
+        "final_word": "suitcase",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2455528149_6c3477fd33.jpg",
+        "caption": "a man in a blue shirt is painting on a ease",
+        "final_word": "ease",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2303951441_3c8080907a.jpg",
+        "caption": "a black dog jumps to catch a yellow fris",
+        "final_word": "fris",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "frisbee(109)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "173020287_230bfc4ffc.jpg",
+        "caption": "a man is throwing a fris",
+        "final_word": "fris",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "frisbee(109)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2060031241_a3ae7a06bb.jpg",
+        "caption": "a small child is holding a video game controller",
+        "final_word": "controller",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2622517932_57c52c376f.jpg",
+        "caption": "a little boy in a white shirt is looking at a turtle",
+        "final_word": "turtle",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "1163282319_b729b24c46.jpg",
+        "caption": "a little girl is sitting on a rock and eating a banana",
+        "final_word": "banana",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "219301553_d2fffe9e0c.jpg",
+        "caption": "a group of people are wadi through a narrow gorge",
+        "final_word": "gorge",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "237953705_cfe6999307.jpg",
+        "caption": "two children playing with paper airplanes",
+        "final_word": "airplanes",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2490365757_b869282cb3.jpg",
+        "caption": "a young boy is taking a picture of a field of tulipops",
+        "final_word": "tulipops",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2203286182_b453e9d176.jpg",
+        "caption": "a black and white dog is running with a red fris",
+        "final_word": "fris",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "frisbee(109)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "1263126002_881ebd7ac9.jpg",
+        "caption": "a baby in a green cribing",
+        "final_word": "cribing",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2465497494_43d74df57c.jpg",
+        "caption": "a young boy sitting on the grass eating a sandwich",
+        "final_word": "sandwich",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      }
+    ],
+    "test_500_count": 21,
+    "test_500_examples": [
+      {
+        "image_id": "2642475077_69d19deb74.jpg",
+        "caption": "a woman in a gray shirt and a black hat talks on a cell",
+        "final_word": "cell",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "cellphone(21)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2644326817_8f45080b87.jpg",
+        "caption": "a black and white dog carrying a red fris",
+        "final_word": "fris",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "frisbee(109)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2656749876_e32495bd8c.jpg",
+        "caption": "a man in a black suit is walking down the street talking on a cell",
+        "final_word": "cell",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "cellphone(21)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2658360285_a0ec74ef48.jpg",
+        "caption": "a group of young boys play with a fris",
+        "final_word": "fris",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "frisbee(109)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2665264979_df9c284bf8.jpg",
+        "caption": "a young girl in a pink shirt is throwing a fris",
+        "final_word": "fris",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "frisbee(109)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2670560883_7e7b563092.jpg",
+        "caption": "a child riding an elephant",
+        "final_word": "elephant",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2673148534_8daf0de833.jpg",
+        "caption": "a dog jumps in the air to catch a fris",
+        "final_word": "fris",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "frisbee(109)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2676651833_3bb42bbb32.jpg",
+        "caption": "a young girl rides a yellow and blue tram",
+        "final_word": "tram",
+        "train_word_count": 1,
+        "train_final_word_count": 1,
+        "prefix_candidates": [
+          "trampoline(37)"
+        ],
+        "reason": "rare_prefix_final_word"
+      },
+      {
+        "image_id": "2681215810_00b0642f7b.jpg",
+        "caption": "a shirtless man is holding a red fris",
+        "final_word": "fris",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "frisbee(109)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2687539673_d54a8dc613.jpg",
+        "caption": "a young boy is jumping on a tram",
+        "final_word": "tram",
+        "train_word_count": 1,
+        "train_final_word_count": 1,
+        "prefix_candidates": [
+          "trampoline(37)"
+        ],
+        "reason": "rare_prefix_final_word"
+      },
+      {
+        "image_id": "2689358407_9932f1b20c.jpg",
+        "caption": "a young boy plays in a water spif",
+        "final_word": "spif",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2693425189_47740c22ed.jpg",
+        "caption": "a young boy is playing with a yellow fris",
+        "final_word": "fris",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "frisbee(109)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2710416789_555180e399.jpg",
+        "caption": "a young boy in a blue shirt is holding a wii game controller",
+        "final_word": "controller",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2716251485_d6113f4c8a.jpg",
+        "caption": "a man walking past two red phone booths",
+        "final_word": "booths",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2718027742_70a72f99ae.jpg",
+        "caption": "a little girl in a yellow bathing suit plays in a sprin",
+        "final_word": "sprin",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "sprinkler(12)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2724485630_7d2452df00.jpg",
+        "caption": "two women are playing with a fris",
+        "final_word": "fris",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "frisbee(109)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2766291711_4e13a2b594.jpg",
+        "caption": "a white dog runs through a yard with a pink fris",
+        "final_word": "fris",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "frisbee(109)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2776029171_5abdd5a22f.jpg",
+        "caption": "two young boys are playing with a fris",
+        "final_word": "fris",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "frisbee(109)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2784408839_53a25a21eb.jpg",
+        "caption": "a man in a blue kay",
+        "final_word": "kay",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [
+          "kayak(16)"
+        ],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2807177340_bc85291df5.jpg",
+        "caption": "a boy is doing a handstant",
+        "final_word": "handstant",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      },
+      {
+        "image_id": "2807209904_389d81f33a.jpg",
+        "caption": "a group of police officers",
+        "final_word": "officers",
+        "train_word_count": 0,
+        "train_final_word_count": 0,
+        "prefix_candidates": [],
+        "reason": "oov_final_word"
+      }
+    ]
+  },
+  "worst_15_val_by_formatted_sbleu": [
+    {
+      "image_id": "2067362863_59577f9d4d.jpg",
+      "blip_base": "a man standing next to a dog",
+      "a200_dedup_raw": "a man and two dogs are playing with each other dogs",
+      "a200_dedup_fmt": "A man and two dogs are playing with each other dogs.",
+      "pred_tok_len_fmt": 12,
+      "ref_min_tok_len": 6,
+      "ref_med_tok_len": 13.0,
+      "ref_max_tok_len": 17,
+      "sbleu_base_raw": 14.54,
+      "sbleu_a200_raw": 7.43,
+      "sbleu_a200_fmt": 4.66,
+      "ref_0": "A brown dog is jumping up at another dog in front of the man in jeans.",
+      "ref_1": "A tan dog is grappling another tan dog on gravel while someone stands narby."
+    },
+    {
+      "image_id": "2101808682_0d66ef4a08.jpg",
+      "blip_base": "a woman holding a bird",
+      "a200_dedup_raw": "a woman in a green coat is feeding a bird",
+      "a200_dedup_fmt": "A woman in a green coat is feeding a bird.",
+      "pred_tok_len_fmt": 11,
+      "ref_min_tok_len": 6,
+      "ref_med_tok_len": 7.0,
+      "ref_max_tok_len": 13,
+      "sbleu_base_raw": 8.75,
+      "sbleu_a200_raw": 5.52,
+      "sbleu_a200_fmt": 4.67,
+      "ref_0": "A boy being swarmed by pigeons , marble building in the background.",
+      "ref_1": "A boy is surrounded by pigeons."
+    },
+    {
+      "image_id": "2570365455_41cc9a7d2b.jpg",
+      "blip_base": "a man wearing a hat",
+      "a200_dedup_raw": "a boy wearing a hat",
+      "a200_dedup_fmt": "A boy wearing a hat.",
+      "pred_tok_len_fmt": 6,
+      "ref_min_tok_len": 10,
+      "ref_med_tok_len": 12.0,
+      "ref_max_tok_len": 16,
+      "sbleu_base_raw": 3.93,
+      "sbleu_a200_raw": 3.93,
+      "sbleu_a200_fmt": 4.96,
+      "ref_0": "Two boys show off their stained , blue tongues.",
+      "ref_1": "Two boys with wearing baseball caps are sticking out green stained tongues."
+    },
+    {
+      "image_id": "2616643090_4f2d2d1a44.jpg",
+      "blip_base": "a baby in a field",
+      "a200_dedup_raw": "a little girl in a green jacket is holding a flower",
+      "a200_dedup_fmt": "A little girl in a green jacket is holding a flower.",
+      "pred_tok_len_fmt": 12,
+      "ref_min_tok_len": 6,
+      "ref_med_tok_len": 10.0,
+      "ref_max_tok_len": 14,
+      "sbleu_base_raw": 19.36,
+      "sbleu_a200_raw": 4.93,
+      "sbleu_a200_fmt": 5.06,
+      "ref_0": "A baby chews on plants.",
+      "ref_1": "a baby has some grass seeds in his mouth."
+    },
+    {
+      "image_id": "1052358063_eae6744153.jpg",
+      "blip_base": "two boys on skateboards",
+      "a200_dedup_raw": "two young boys are doing tricks on their skateboards",
+      "a200_dedup_fmt": "Two young boys are doing tricks on their skateboards.",
+      "pred_tok_len_fmt": 10,
+      "ref_min_tok_len": 3,
+      "ref_med_tok_len": 16.0,
+      "ref_max_tok_len": 18,
+      "sbleu_base_raw": 15.97,
+      "sbleu_a200_raw": 4.5,
+      "sbleu_a200_fmt": 5.14,
+      "ref_0": "A boy takes a jump on his skateboard while another boy with a skateboard watches.",
+      "ref_1": "A child is performing a skateboard trick while another child with a skateboard leans on a wall."
+    },
+    {
+      "image_id": "1763020597_d4cc8f0f8a.jpg",
+      "blip_base": "a man laying on the ground",
+      "a200_dedup_raw": "a man in a blue shirt and tan pants",
+      "a200_dedup_fmt": "A man in a blue shirt and tan pants.",
+      "pred_tok_len_fmt": 10,
+      "ref_min_tok_len": 5,
+      "ref_med_tok_len": 11.0,
+      "ref_max_tok_len": 15,
+      "sbleu_base_raw": 10.68,
+      "sbleu_a200_raw": 6.27,
+      "sbleu_a200_fmt": 5.37,
+      "ref_0": "people sit against a wall",
+      "ref_1": "A bunch of people sit in the shade of a cement awning."
+    },
+    {
+      "image_id": "1252787177_4b08625897.jpg",
+      "blip_base": "a man standing under a red umbrella",
+      "a200_dedup_raw": "a red and white tent",
+      "a200_dedup_fmt": "A red and white tent.",
+      "pred_tok_len_fmt": 6,
+      "ref_min_tok_len": 10,
+      "ref_med_tok_len": 14.0,
+      "ref_max_tok_len": 16,
+      "sbleu_base_raw": 17.11,
+      "sbleu_a200_raw": 8.7,
+      "sbleu_a200_fmt": 5.48,
+      "ref_0": "People walk by a display of underwear hanging in a stall.",
+      "ref_1": "Three pairs of different-colored underwear hanging from a clothesline with people and cars in the background"
+    },
+    {
+      "image_id": "2481598514_05a65d1f72.jpg",
+      "blip_base": "a person on a skateboard",
+      "a200_dedup_raw": "a young boy does a trick on a skateboard",
+      "a200_dedup_fmt": "A young boy does a trick on a skateboard.",
+      "pred_tok_len_fmt": 10,
+      "ref_min_tok_len": 4,
+      "ref_med_tok_len": 8.0,
+      "ref_max_tok_len": 12,
+      "sbleu_base_raw": 12.7,
+      "sbleu_a200_raw": 5.67,
+      "sbleu_a200_fmt": 5.52,
+      "ref_0": "Children on tricycles.",
+      "ref_1": "Children riding tricycles on the pavement."
+    },
+    {
+      "image_id": "1884727806_d84f209868.jpg",
+      "blip_base": "a couple of people in mickey ears at disneyland world",
+      "a200_dedup_raw": "two people in mickey ears are sitting on a fence",
+      "a200_dedup_fmt": "Two people in mickey ears are sitting on a fence.",
+      "pred_tok_len_fmt": 11,
+      "ref_min_tok_len": 9,
+      "ref_med_tok_len": 13.0,
+      "ref_max_tok_len": 18,
+      "sbleu_base_raw": 10.55,
+      "sbleu_a200_raw": 6.27,
+      "sbleu_a200_fmt": 5.57,
+      "ref_0": "A man and a woman wear mickey mouse ears at an event.",
+      "ref_1": "A man and woman wearing Mickey Mouse ears stand in a crowd."
+    },
+    {
+      "image_id": "2462702522_1b25654762.jpg",
+      "blip_base": "a young boy playing with a ball on the floor",
+      "a200_dedup_raw": "a young boy plays with a ball on the floor",
+      "a200_dedup_fmt": "A young boy plays with a ball on the floor.",
+      "pred_tok_len_fmt": 11,
+      "ref_min_tok_len": 7,
+      "ref_med_tok_len": 10.0,
+      "ref_max_tok_len": 11,
+      "sbleu_base_raw": 5.93,
+      "sbleu_a200_raw": 5.93,
+      "sbleu_a200_fmt": 5.6,
+      "ref_0": "A little boy kneels and prepares to throw a basketball.",
+      "ref_1": "A little boy starts to toss a mini basketball."
+    },
+    {
+      "image_id": "2284894733_b710b9b106.jpg",
+      "blip_base": "a dog jumping over a wall",
+      "a200_dedup_raw": "a black dog jumps off a rock into the air",
+      "a200_dedup_fmt": "A black dog jumps off a rock into the air.",
+      "pred_tok_len_fmt": 11,
+      "ref_min_tok_len": 5,
+      "ref_med_tok_len": 10.0,
+      "ref_max_tok_len": 15,
+      "sbleu_base_raw": 10.68,
+      "sbleu_a200_raw": 5.52,
+      "sbleu_a200_fmt": 5.6,
+      "ref_0": "A brown dog growls.",
+      "ref_1": "A brown dog is running over an obstacle course with its mouth wide open."
+    },
+    {
+      "image_id": "2194495372_bdac7d9e71.jpg",
+      "blip_base": "a group of young boys playing a game of soccer",
+      "a200_dedup_raw": "a group of young boys play a game of soccer",
+      "a200_dedup_fmt": "A group of young boys play a game of soccer.",
+      "pred_tok_len_fmt": 11,
+      "ref_min_tok_len": 8,
+      "ref_med_tok_len": 10.0,
+      "ref_max_tok_len": 12,
+      "sbleu_base_raw": 6.57,
+      "sbleu_a200_raw": 6.27,
+      "sbleu_a200_fmt": 5.6,
+      "ref_0": "Boys and adults at a soccer game.",
+      "ref_1": "Children playing soccer on a field while parents watch."
+    },
+    {
+      "image_id": "2187904131_96ea83b9b5.jpg",
+      "blip_base": "a clear blue sky",
+      "a200_dedup_raw": "a group of people skiing down a snowy hill",
+      "a200_dedup_fmt": "A group of people skiing down a snowy hill.",
+      "pred_tok_len_fmt": 10,
+      "ref_min_tok_len": 6,
+      "ref_med_tok_len": 7.0,
+      "ref_max_tok_len": 10,
+      "sbleu_base_raw": 9.69,
+      "sbleu_a200_raw": 6.27,
+      "sbleu_a200_fmt": 5.93,
+      "ref_0": "Skiiers are walking through the snow near the mountains.",
+      "ref_1": "Skiiers moving along a trail."
+    },
+    {
+      "image_id": "2034553054_b00c166895.jpg",
+      "blip_base": "a boy sitting on a table",
+      "a200_dedup_raw": "a little boy sitting on the grass",
+      "a200_dedup_fmt": "A little boy sitting on the grass.",
+      "pred_tok_len_fmt": 8,
+      "ref_min_tok_len": 11,
+      "ref_med_tok_len": 13.0,
+      "ref_max_tok_len": 21,
+      "sbleu_base_raw": 15.62,
+      "sbleu_a200_raw": 5.55,
+      "sbleu_a200_fmt": 5.94,
+      "ref_0": "A boy with a blue hat points towards a bowl full of cork.",
+      "ref_1": "A child in medieval clothes points at something on a table."
+    },
+    {
+      "image_id": "207584893_63e73c5c28.jpg",
+      "blip_base": "a person is flying a kite on the beach",
+      "a200_dedup_raw": "a man is flying a kite on the beach",
+      "a200_dedup_fmt": "A man is flying a kite on the beach.",
+      "pred_tok_len_fmt": 10,
+      "ref_min_tok_len": 4,
+      "ref_med_tok_len": 6.0,
+      "ref_max_tok_len": 21,
+      "sbleu_base_raw": 5.97,
+      "sbleu_a200_raw": 5.71,
+      "sbleu_a200_fmt": 5.94,
+      "ref_0": "A person in a hang-glider.",
+      "ref_1": "A person on a beach in a green hang glider."
+    }
+  ],
+  "best_5_val_by_formatted_sbleu": [
+    {
+      "image_id": "2356664078_4b1e6e465d.jpg",
+      "blip_base": "a dog running in a field",
+      "a200_dedup_raw": "three dogs running in a field",
+      "a200_dedup_fmt": "Three dogs running in a field.",
+      "pred_tok_len_fmt": 7,
+      "ref_min_tok_len": 7,
+      "ref_med_tok_len": 14.0,
+      "ref_max_tok_len": 24,
+      "sbleu_base_raw": 47.6,
+      "sbleu_a200_raw": 64.32,
+      "sbleu_a200_fmt": 100.0,
+      "ref_0": "Three dogs are running side by side on the grass.",
+      "ref_1": "Three dogs , one Rottweiler with a tennis ball in its mouth , one Irish Setter and one Corgi are running in field."
+    },
+    {
+      "image_id": "2240539658_dea8db6e55.jpg",
+      "blip_base": "two dogs playing in the snow",
+      "a200_dedup_raw": "two dogs playing in the snow",
+      "a200_dedup_fmt": "Two dogs playing in the snow.",
+      "pred_tok_len_fmt": 7,
+      "ref_min_tok_len": 6,
+      "ref_med_tok_len": 9.0,
+      "ref_max_tok_len": 10,
+      "sbleu_base_raw": 75.98,
+      "sbleu_a200_raw": 75.98,
+      "sbleu_a200_fmt": 100.0,
+      "ref_0": "A brown and black dog are fighting on snow.",
+      "ref_1": "Two dogs are playing in the white snow."
+    },
+    {
+      "image_id": "2196284168_76417efbec.jpg",
+      "blip_base": "a baby sitting in a high chair",
+      "a200_dedup_raw": "a baby in a high chair",
+      "a200_dedup_fmt": "A baby in a high chair.",
+      "pred_tok_len_fmt": 7,
+      "ref_min_tok_len": 7,
+      "ref_med_tok_len": 11.0,
+      "ref_max_tok_len": 14,
+      "sbleu_base_raw": 48.89,
+      "sbleu_a200_raw": 64.32,
+      "sbleu_a200_fmt": 100.0,
+      "ref_0": "A baby boy sucks on the sweater arm of the woman holding him.",
+      "ref_1": "A baby in a green bib with arms around him."
+    },
+    {
+      "image_id": "1206506157_c7956accd5.jpg",
+      "blip_base": "two dogs playing in the grass",
+      "a200_dedup_raw": "two dogs are playing in the grass",
+      "a200_dedup_fmt": "Two dogs are playing in the grass.",
+      "pred_tok_len_fmt": 8,
+      "ref_min_tok_len": 7,
+      "ref_med_tok_len": 11.0,
+      "ref_max_tok_len": 12,
+      "sbleu_base_raw": 47.6,
+      "sbleu_a200_raw": 84.09,
+      "sbleu_a200_fmt": 100.0,
+      "ref_0": "Dogs fight in grass over toy.",
+      "ref_1": "On grass , two brown dogs tussle for orange toy."
+    },
+    {
+      "image_id": "1251558317_4ef844b775.jpg",
+      "blip_base": "a woman and a child on a motorcycle",
+      "a200_dedup_raw": "a woman and a child are sitting on a police motorcycle",
+      "a200_dedup_fmt": "A woman and a child are sitting on a police motorcycle.",
+      "pred_tok_len_fmt": 12,
+      "ref_min_tok_len": 10,
+      "ref_med_tok_len": 11.0,
+      "ref_max_tok_len": 17,
+      "sbleu_base_raw": 33.28,
+      "sbleu_a200_raw": 89.32,
+      "sbleu_a200_fmt": 100.0,
+      "ref_0": "An adult and a child sitting on a police motorcycle.",
+      "ref_1": "A woman and a child are sitting on a motorized police vehicle."
+    }
+  ]
+}

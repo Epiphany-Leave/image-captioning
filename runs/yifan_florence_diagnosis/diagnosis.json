@@ -1,0 +1,444 @@
+{
+  "signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "verified_val_bleu4": {
+    "raw": 39.4573,
+    "formatted": 39.4573,
+    "bp": 1.0,
+    "mean_tokens": 10.948,
+    "precisions": [
+      82.15,
+      52.81,
+      31.81,
+      17.56
+    ]
+  },
+  "quality_audit": {
+    "val_repeated_trigrams": 0,
+    "val_adjacent_repeats": 0,
+    "val_prefix_truncations": 0,
+    "val_truncation_examples": [],
+    "test_repeated_trigrams": 0,
+    "test_adjacent_repeats": 0,
+    "test_prefix_truncations": 0,
+    "test_truncation_examples": [],
+    "val_raw_vs_fmt_diff_count": 0
+  },
+  "length_diagnostics": {
+    "shorter_than_min_ref": 66,
+    "longer_than_max_ref": 37,
+    "mean_pred_to_ref_word_ratio": 0.9321,
+    "length_buckets": {
+      "<=7w": {
+        "count": 87,
+        "mean_sbleu": 39.76
+      },
+      "8-10w": {
+        "count": 230,
+        "mean_sbleu": 39.24
+      },
+      "11-13w": {
+        "count": 139,
+        "mean_sbleu": 38.47
+      },
+      ">=14w": {
+        "count": 44,
+        "mean_sbleu": 30.15
+      }
+    }
+  },
+  "sentence_bleu_percentiles": {
+    "p10": 13.89,
+    "p25": 22.74,
+    "p50": 36.85,
+    "p75": 50.91,
+    "p90": 65.91,
+    "mean": 38.32
+  },
+  "mid_sentence_capitalization_audit": [
+    {
+      "token": "Frisbee",
+      "val_count": 9,
+      "test_count": 8,
+      "train_mid_cap_count": 109,
+      "train_mid_lower_count": 0
+    },
+    {
+      "token": "American",
+      "val_count": 2,
+      "test_count": 1,
+      "train_mid_cap_count": 17,
+      "train_mid_lower_count": 8
+    },
+    {
+      "token": "Santa",
+      "val_count": 1,
+      "test_count": 0,
+      "train_mid_cap_count": 0,
+      "train_mid_lower_count": 0
+    },
+    {
+      "token": "Claus",
+      "val_count": 1,
+      "test_count": 0,
+      "train_mid_cap_count": 0,
+      "train_mid_lower_count": 0
+    },
+    {
+      "token": "Asian",
+      "val_count": 1,
+      "test_count": 0,
+      "train_mid_cap_count": 22,
+      "train_mid_lower_count": 12
+    },
+    {
+      "token": "PNC",
+      "val_count": 1,
+      "test_count": 0,
+      "train_mid_cap_count": 0,
+      "train_mid_lower_count": 0
+    },
+    {
+      "token": "Bank",
+      "val_count": 1,
+      "test_count": 0,
+      "train_mid_cap_count": 0,
+      "train_mid_lower_count": 15
+    }
+  ],
+  "training_windows_125steps": [
+    {
+      "steps": "1-125",
+      "mean_loss": 3.2324,
+      "mean_grad": 3.3422,
+      "max_grad": 5.4639
+    },
+    {
+      "steps": "126-250",
+      "mean_loss": 3.0569,
+      "mean_grad": 2.9853,
+      "max_grad": 3.5256
+    },
+    {
+      "steps": "251-375",
+      "mean_loss": 3.0237,
+      "mean_grad": 3.0231,
+      "max_grad": 3.7124
+    },
+    {
+      "steps": "376-500",
+      "mean_loss": 2.9817,
+      "mean_grad": 3.0106,
+      "max_grad": 3.5751
+    },
+    {
+      "steps": "501-625",
+      "mean_loss": 2.988,
+      "mean_grad": 3.0274,
+      "max_grad": 3.3581
+    }
+  ],
+  "worst_20_val": [
+    {
+      "image_id": "2140747429_62cfd89ae9.jpg",
+      "caption": "A boy in a black and yellow jacket is holding a snow mitt.",
+      "sentence_bleu": 4.7,
+      "pred_words": 13,
+      "ref_min_words": 6,
+      "ref_mean_words": 9.8,
+      "ref_max_words": 14,
+      "ref_0": "A child in the snow with a house in the background.",
+      "ref_1": "A little boy is throwing snow around outside.",
+      "ref_2": "Snow covers the ground and a young boy 's jacket."
+    },
+    {
+      "image_id": "2187904131_96ea83b9b5.jpg",
+      "caption": "A group of people skiing down a snow covered ski slope.",
+      "sentence_bleu": 5.3,
+      "pred_words": 11,
+      "ref_min_words": 5,
+      "ref_mean_words": 6.6,
+      "ref_max_words": 9,
+      "ref_0": "Skiiers are walking through the snow near the mountains.",
+      "ref_1": "Skiiers moving along a trail.",
+      "ref_2": "Some skiers at a resort."
+    },
+    {
+      "image_id": "2358561039_e215a8d6cd.jpg",
+      "caption": "A man is riding a bike pulled by three husky dogs.",
+      "sentence_bleu": 5.51,
+      "pred_words": 11,
+      "ref_min_words": 10,
+      "ref_mean_words": 11.6,
+      "ref_max_words": 15,
+      "ref_0": "a froup of sled dogs pulling a man wearing an orange vest.",
+      "ref_1": "A three dog sled team pulls an unusual tricycle sled.",
+      "ref_2": "Several dogs carry a man with a helmet through snow."
+    },
+    {
+      "image_id": "1131804997_177c3c0640.jpg",
+      "caption": "Two people sit on a bench.",
+      "sentence_bleu": 5.55,
+      "pred_words": 6,
+      "ref_min_words": 10,
+      "ref_mean_words": 12.0,
+      "ref_max_words": 15,
+      "ref_0": "Two men are sitting on the ground and going through their backpacks.",
+      "ref_1": "Two men sitting in front of a railing are looking at something.",
+      "ref_2": "Two men with backpacks placed in front of them sitting in front of a railing."
+    },
+    {
+      "image_id": "1797554350_20998753c0.jpg",
+      "caption": "Two women run in the rain.",
+      "sentence_bleu": 5.87,
+      "pred_words": 6,
+      "ref_min_words": 8,
+      "ref_mean_words": 15.6,
+      "ref_max_words": 19,
+      "ref_0": "A jogger is being sheltered with an umbrella.",
+      "ref_1": "A runner is being handed a water bottle from a woman in a teal jacket holding an umbrella.",
+      "ref_2": "A woman assists a marathon runner by holding an umbrella over her and giving her water."
+    },
+    {
+      "image_id": "2339106348_2df90aa6a9.jpg",
+      "caption": "A group of young girls in winter coats and hats.",
+      "sentence_bleu": 5.87,
+      "pred_words": 10,
+      "ref_min_words": 6,
+      "ref_mean_words": 13.2,
+      "ref_max_words": 23,
+      "ref_0": "A girl with dark brown hair and eyes in a blue scarf is standing next to a girl in a fur edged coat.",
+      "ref_1": "an Asian boy and an Asian girl are smiling in a crowd of people.",
+      "ref_2": "The girls were in the crowd."
+    },
+    {
+      "image_id": "108898978_7713be88fc.jpg",
+      "caption": "A group of men hiking up a snow covered hill.",
+      "sentence_bleu": 5.87,
+      "pred_words": 10,
+      "ref_min_words": 7,
+      "ref_mean_words": 8.8,
+      "ref_max_words": 11,
+      "ref_0": "Skiiers walking up the hill through a forest.",
+      "ref_1": "Two men are skiing in the snow in a wooded area.",
+      "ref_2": "Two people wearing yellow jackets cross-country skiing."
+    },
+    {
+      "image_id": "1305564994_00513f9a5b.jpg",
+      "caption": "Two motorcyclists are racing on a white and blue motorcycle.",
+      "sentence_bleu": 6.3,
+      "pred_words": 10,
+      "ref_min_words": 9,
+      "ref_mean_words": 12.2,
+      "ref_max_words": 15,
+      "ref_0": "A man in street racer armor is examining the tire of another racer 's motorbike.",
+      "ref_1": "The two racers drove the white bike down the road.",
+      "ref_2": "Two motorists are riding along on their vehicle that is oddly designed and colored."
+    },
+    {
+      "image_id": "2578161080_e007c9177a.jpg",
+      "caption": "A group of people stand on a sidewalk.",
+      "sentence_bleu": 6.74,
+      "pred_words": 8,
+      "ref_min_words": 6,
+      "ref_mean_words": 8.0,
+      "ref_max_words": 10,
+      "ref_0": "Four men are standing outside in front of a fence.",
+      "ref_1": "Four people are looking through a fence.",
+      "ref_2": "People are standing next to a chain link fence."
+    },
+    {
+      "image_id": "1564614124_0ee6799935.jpg",
+      "caption": "A young girl is holding up her earrings.",
+      "sentence_bleu": 7.13,
+      "pred_words": 8,
+      "ref_min_words": 8,
+      "ref_mean_words": 10.4,
+      "ref_max_words": 13,
+      "ref_0": "A closeup of a girl holding a heart necklace and looking at it.",
+      "ref_1": "A girl playing with a stretchy charm bracelet.",
+      "ref_2": "A girl plays with a necklace as the sun shines behind her."
+    },
+    {
+      "image_id": "2094323311_27d58b1513.jpg",
+      "caption": "A man and a dog are kissing.",
+      "sentence_bleu": 7.29,
+      "pred_words": 7,
+      "ref_min_words": 8,
+      "ref_mean_words": 12.2,
+      "ref_max_words": 17,
+      "ref_0": "A dog places his head on a man 's face.",
+      "ref_1": "A dog snuggles with a man in sunglasses.",
+      "ref_2": "A dog with a blue collar is licking a man who 's wearing large tinted sunglasses."
+    },
+    {
+      "image_id": "1355703632_5683a4b6fb.jpg",
+      "caption": "A girl in a gray shirt and black shorts is throwing a baseball.",
+      "sentence_bleu": 7.77,
+      "pred_words": 13,
+      "ref_min_words": 3,
+      "ref_mean_words": 7.6,
+      "ref_max_words": 10,
+      "ref_0": "A female softball player making a pitch.",
+      "ref_1": "A girl is winding up to throw a softball.",
+      "ref_2": "A teenage girl is catching a softball during a game."
+    },
+    {
+      "image_id": "2271468944_3264d29208.jpg",
+      "caption": "Two boys are playing in the water.",
+      "sentence_bleu": 7.81,
+      "pred_words": 7,
+      "ref_min_words": 7,
+      "ref_mean_words": 10.2,
+      "ref_max_words": 15,
+      "ref_0": "A boy at the beach dumps a bucket of water on another boy 's head.",
+      "ref_1": "a boy pours water on another boy.",
+      "ref_2": "A little boy pours water from a bucket onto another little boy 's head."
+    },
+    {
+      "image_id": "207930963_af3a2f1784.jpg",
+      "caption": "A man in a white shirt and black pants is standing in front of a motorcycle.",
+      "sentence_bleu": 7.92,
+      "pred_words": 16,
+      "ref_min_words": 4,
+      "ref_mean_words": 9.6,
+      "ref_max_words": 13,
+      "ref_0": "A group of people in protective gear.",
+      "ref_1": "A man looking down wearing racing clothes with a motorcycle to the right.",
+      "ref_2": "A man stands outside."
+    },
+    {
+      "image_id": "2101808682_0d66ef4a08.jpg",
+      "caption": "A girl in a green coat is holding several pigeons.",
+      "sentence_bleu": 8.22,
+      "pred_words": 10,
+      "ref_min_words": 5,
+      "ref_mean_words": 7.0,
+      "ref_max_words": 12,
+      "ref_0": "A boy being swarmed by pigeons , marble building in the background.",
+      "ref_1": "A boy is surrounded by pigeons.",
+      "ref_2": "pigeons attack a blonde boy."
+    },
+    {
+      "image_id": "1801663973_5ad393caeb.jpg",
+      "caption": "A man and a woman are sitting on a log in a park.",
+      "sentence_bleu": 8.27,
+      "pred_words": 13,
+      "ref_min_words": 12,
+      "ref_mean_words": 16.4,
+      "ref_max_words": 27,
+      "ref_0": "A girl laying on the tree with a boy kneeling before her.",
+      "ref_1": "A girl with bright red hair and black clothes is posing on a tree trunk.",
+      "ref_2": "A large woman with long pink hair dressed in black is laying on a tree trunk talking to a man who is crouched down next to her."
+    },
+    {
+      "image_id": "1193116658_c0161c35b5.jpg",
+      "caption": "A girl in a pink jacket is riding a scooter and another girl in pink is riding on a bike in front of a crowd.",
+      "sentence_bleu": 9.23,
+      "pred_words": 25,
+      "ref_min_words": 12,
+      "ref_mean_words": 13.4,
+      "ref_max_words": 16,
+      "ref_0": "A girl rides a unicycle as another rides a scooter next to her.",
+      "ref_1": "A girl rides a unicycle with a child who rides a scooter.",
+      "ref_2": "A young girl rides a unicycle next to another riding a scooter on a busy street."
+    },
+    {
+      "image_id": "1404832008_68e432665b.jpg",
+      "caption": "A man is being pulled by a rope over a lake.",
+      "sentence_bleu": 9.26,
+      "pred_words": 11,
+      "ref_min_words": 9,
+      "ref_mean_words": 10.0,
+      "ref_max_words": 11,
+      "ref_0": "a man in a harness being dragged across the water",
+      "ref_1": "A man in a harness lands in the water.",
+      "ref_2": "A man on a tag line going into the water."
+    },
+    {
+      "image_id": "2003663004_5b70920a98.jpg",
+      "caption": "A man in a green and yellow football uniform is holding a towel.",
+      "sentence_bleu": 9.55,
+      "pred_words": 13,
+      "ref_min_words": 6,
+      "ref_mean_words": 10.2,
+      "ref_max_words": 15,
+      "ref_0": "A football player pauses during a game.",
+      "ref_1": "A football player wears a green jersey with the number \" 4 \" on it.",
+      "ref_2": "Greenbay football player is being handed a towel on the field."
+    },
+    {
+      "image_id": "2470588201_955132a946.jpg",
+      "caption": "A boy in a gray shirt is flying a colorful kite.",
+      "sentence_bleu": 9.58,
+      "pred_words": 11,
+      "ref_min_words": 6,
+      "ref_mean_words": 7.8,
+      "ref_max_words": 9,
+      "ref_0": "A child swinging a multi-colored banner.",
+      "ref_1": "A young boy is playing with a colorful streamer.",
+      "ref_2": "a young boy waving a streaming kite"
+    }
+  ],
+  "best_5_val": [
+    {
+      "image_id": "2240539658_dea8db6e55.jpg",
+      "caption": "Two dogs play in the snow.",
+      "sentence_bleu": 100.0,
+      "pred_words": 6,
+      "ref_min_words": 6,
+      "ref_mean_words": 7.4,
+      "ref_max_words": 9,
+      "ref_0": "A brown and black dog are fighting on snow.",
+      "ref_1": "Two dogs are playing in the white snow.",
+      "ref_2": "Two dogs playing in the snow."
+    },
+    {
+      "image_id": "1335617803_4fbc03dab0.jpg",
+      "caption": "Two boys in blue shirts and khaki shorts.",
+      "sentence_bleu": 100.0,
+      "pred_words": 8,
+      "ref_min_words": 7,
+      "ref_mean_words": 9.6,
+      "ref_max_words": 12,
+      "ref_0": "The two children make a funny pose in front of some bushes.",
+      "ref_1": "Two boys in blue shirts are doing funny poses.",
+      "ref_2": "Two boys in blue shirts wearing backpacks."
+    },
+    {
+      "image_id": "2373234213_4ebe9c4ee5.jpg",
+      "caption": "Two boys jumping on a trampoline.",
+      "sentence_bleu": 100.0,
+      "pred_words": 6,
+      "ref_min_words": 6,
+      "ref_mean_words": 8.8,
+      "ref_max_words": 11,
+      "ref_0": "A boy jumping over another boy on a trampoline.",
+      "ref_1": "A boy jumps over another boy on a trampoline.",
+      "ref_2": "One boy jumps over another boy on a trampoline."
+    },
+    {
+      "image_id": "2169951750_495820a215.jpg",
+      "caption": "A brown dog is running through the snow.",
+      "sentence_bleu": 95.54,
+      "pred_words": 8,
+      "ref_min_words": 4,
+      "ref_mean_words": 6.8,
+      "ref_max_words": 9,
+      "ref_0": "A brown dog is running across the snowy ground.",
+      "ref_1": "A dog runs outside.",
+      "ref_2": "A greyish dog running in the snow."
+    },
+    {
+      "image_id": "2631300484_be8621d17b.jpg",
+      "caption": "A boy in a green shirt is holding a large snake.",
+      "sentence_bleu": 94.57,
+      "pred_words": 11,
+      "ref_min_words": 9,
+      "ref_mean_words": 11.8,
+      "ref_max_words": 18,
+      "ref_0": "A blonde boy stands among people in a shady setting with a large snake wrapped around his chest.",
+      "ref_1": "A boy carries a huge snake around his neck outside.",
+      "ref_2": "A boy has a large snake wrapped around him."
+    }
+  ]
+}

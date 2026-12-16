@@ -1,0 +1,36 @@
+{
+  "bleu_signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "raw": {
+    "bleu_4": 25.6553,
+    "bp": 0.9855,
+    "mean_tokens": 9.738,
+    "precisions": [
+      71.33,
+      37.03,
+      18.89,
+      9.2
+    ],
+    "repeated_trigrams": 0
+  },
+  "capitalized_and_period": {
+    "bleu_4": 28.7912,
+    "bp": 0.9945,
+    "mean_tokens": 9.864,
+    "precisions": [
+      73.88,
+      40.88,
+      21.57,
+      10.78
+    ]
+  },
+  "model": "microsoft/git-base-coco",
+  "model_revision": "a13141da42abd4a8cbf283601a8104265f537cee",
+  "mode": "zero_shot",
+  "device": "mps",
+  "num_beams": 4,
+  "length_penalty": 0.6,
+  "no_repeat_ngram_size": 3,
+  "val_seconds": 555.8,
+  "loss_sanity_single_shift": 2.1492,
+  "loss_sanity_hf_builtin": 6.3375
+}
