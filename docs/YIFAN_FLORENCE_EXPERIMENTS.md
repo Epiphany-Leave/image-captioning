@@ -12,6 +12,7 @@
 - **最终测试集提交文件**：[`runs/yifan_florence_final_submission/submission.csv`](../runs/yifan_florence_final_submission/submission.csv)（由 F5b 权重端到端无缓存推理生成，500 行非空，表头、ID 顺序及格式与 `sample_submission.csv` 完全一致，测试集 **0 三词重复 / 0 相邻重复 / 0 半词截断**；配套核验指标见 `runs/yifan_florence_final_submission/metrics.json`）。
   - *说明*：`runs/yifan_florence_f5b_rloo_last2/` 目录仅存放训练与 500 图验证集记录；通过 Exp F6 三种子独立复核后，才将 F5b 的最终测试集推理结果统一导出至 `runs/yifan_florence_final_submission/submission.csv`。
 - **核心验证集成绩**：`seed=42` 缓存 **`41.0938`** / 端到端无缓存直推 **`40.9669`**（相对主仓 `39.46` 配对 Bootstrap `+1.64`，95% CI `[+0.49, +2.64]`，`P=0.9985`）；独立三种子（`seed=42/43/44`）无缓存直推均值 **`40.80 ± 0.33`**（3/3 种子均胜过 MLE 与主仓基线）。
+- **前期跨代模型对照实验归档（Exp Y0–Y5）**：[`docs/YIFAN_EXPERIMENTS.md`](YIFAN_EXPERIMENTS.md)（已同步归档至本分支，含 `ResNet50+注意力 LSTM`、`GIT-base` 消融与 `BLIP+GIT` MBR 融合的全部脚本与轻量指标，无需依赖外部仓库链接）。
 - **优化路径与机理总结图**：[`runs/yifan_florence_final_submission/learning_curves_florence_summary.png`](../runs/yifan_florence_final_submission/learning_curves_florence_summary.png)（绘图脚本 `plot_florence_summary.py`）
 
 ![Florence-2 单模型优化路径与 RLOO 对齐机理总结](../runs/yifan_florence_final_submission/learning_curves_florence_summary.png)
@@ -40,9 +41,10 @@
 | 对照阶段 | 方法与架构 | 原格式 BLEU-4 | 规范化 BLEU-4（大写+句号） | BP（规范化） | 更新参数 / 总参数 | 来源 |
 |---|---|---:|---:|---:|---:|---|
 | 常数基线 | `fixed_caption` | 5.1773 | 5.1773 | 0.903 | 0 / 0 | `runs/fixed_caption/` |
-| 经典神经基线 | `ResNet50 + Bahdanau Attn + LSTM`（从头训解码器） | 17.3179 | 22.9136 | 0.996 | 6.68M / 30.18M | 前期对照（Y3） |
+| 经典神经基线 | `ResNet50 + Bahdanau Attn + LSTM`（从头训解码器，Y3） | 17.3179 | 22.9136 | 0.996 | 6.68M / 30.18M | `runs/yifan_sat_lstm/`（[Y0–Y5 日志](YIFAN_EXPERIMENTS.md)） |
 | 轻量 VLM 对照 1 | `BLIP-base` 零样本 / `A200` 去重复 | 18.49 / 27.50 | 26.25 / 35.0026 | 0.843 / 0.963 | 18.90M / 247.41M | `runs/blip_*` |
-| 轻量 VLM 对照 2 | `GIT-base-coco` 零样本 / 最优单模（Y4a） | 25.66 / 32.66 | 28.79 / 36.7495 | 0.995 / 1.000 | 105.00M / 176.62M | 前期对照（Y1a/Y4a） |
+| 轻量 VLM 对照 2 | `GIT-base-coco` 零样本 / 最优单模（Y1a / Y4a） | 25.66 / 32.66 | 28.79 / 36.7495 | 0.995 / 1.000 | 105.00M / 176.62M | `runs/yifan_git_*`（[Y0–Y5 日志](YIFAN_EXPERIMENTS.md)） |
+| 多模型融合对照 | `BLIP-A200 + GIT-Y1b + GIT-Y4c` 三成员均权 MBR（Y5） | 33.4411 | 38.0274 | 1.000 | 复用权重 / 600.65M | `runs/yifan_stage_c_final_mbr/`（[Y0–Y5 日志](YIFAN_EXPERIMENTS.md)） |
 | **Florence 起点** | **`Florence-2-base-ft` 零样本（`<CAPTION>`, `beam=3`）** | **31.1686** | **31.1768** | **1.000** | **0 / 231.44M** | `runs/florence_last2_seed42/` |
 | **Florence 基线** | **`Florence-2-base-ft` 末 2 层解码器（seed 42, 1 轮）** | **39.4573** | **39.4573** | **1.000** | **18.90M / 231.44M** | `runs/florence_last2_seed42/` |
 

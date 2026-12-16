@@ -1,0 +1,2 @@
+epoch,global_step,train_loss,val_bleu4_raw,val_bleu4_fmt,val_bp_raw,val_bp_fmt,val_mean_tokens_raw,val_repeated_trigrams,train_seconds,val_seconds
+1,125,3.24364,30.8841,34.65,1.0,1.0,10.502,0,90.0,268.4

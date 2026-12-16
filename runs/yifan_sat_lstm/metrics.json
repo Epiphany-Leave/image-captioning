@@ -1,0 +1,90 @@
+{
+  "model": "ShowAttendTell_ResNet50_LSTM_Bahdanau",
+  "encoder": "torchvision ResNet50 (frozen ImageNet weights, 7x7x2048 spatial grid)",
+  "decoder": "From-scratch LSTMCell (512) + Bahdanau Soft Attention (256) + Attention Gate",
+  "device": "mps",
+  "train_vocab_size": 2534,
+  "raw_train_unique_words": 4374,
+  "decoder_trainable_parameters": 6675175,
+  "epochs": 20,
+  "batch_size": 64,
+  "lr": 0.001,
+  "label_smoothing": 0.1,
+  "alpha_c_doubly_stochastic": 1.0,
+  "beam_size": 4,
+  "length_penalty": 0.6,
+  "seed": 42,
+  "bleu_signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "best_epoch": 6,
+  "best_val_bleu4_raw": 17.3179,
+  "best_val_bleu4_fmt": 22.9136,
+  "best_eval_detail": {
+    "raw": {
+      "bleu_4": 17.3179,
+      "bp": 0.9584,
+      "mean_tokens": 9.516,
+      "precisions": [
+        60.3,
+        28.18,
+        12.77,
+        4.91
+      ],
+      "repeated_trigrams": 0
+    },
+    "capitalized_and_period": {
+      "bleu_4": 22.9136,
+      "bp": 0.9956,
+      "mean_tokens": 10.516,
+      "precisions": [
+        66.74,
+        32.49,
+        16.37,
+        7.9
+      ]
+    }
+  },
+  "feature_extract_seconds": 216.4,
+  "total_train_eval_seconds": 738.5,
+  "sample_predictions": [
+    {
+      "image_id": "241345811_46b5f157d4.jpg",
+      "caption_fmt": "A football player in a red uniform."
+    },
+    {
+      "image_id": "1417295167_5299df6db8.jpg",
+      "caption_fmt": "A man in a white shirt is looking at the camera."
+    },
+    {
+      "image_id": "2524003134_580e74328b.jpg",
+      "caption_fmt": "A brown dog is walking through the water."
+    },
+    {
+      "image_id": "2555638166_2f0847d57d.jpg",
+      "caption_fmt": "Two children are playing on the beach."
+    },
+    {
+      "image_id": "2206960564_325ed0c7ae.jpg",
+      "caption_fmt": "A white dog is running on a wooden bench."
+    },
+    {
+      "image_id": "2130203183_49bae96b96.jpg",
+      "caption_fmt": "A brown dog is standing in the snow."
+    },
+    {
+      "image_id": "241031670_e60f59b8e4.jpg",
+      "caption_fmt": "A man in a white shirt is standing in front of a fountain."
+    },
+    {
+      "image_id": "1479513774_70c94cf9d3.jpg",
+      "caption_fmt": "A woman in a black shirt is standing on a sidewalk."
+    },
+    {
+      "image_id": "2286032269_8ba929709c.jpg",
+      "caption_fmt": "A young boy in a yellow shirt is standing in the ocean."
+    },
+    {
+      "image_id": "2502782508_2c8211cd6b.jpg",
+      "caption_fmt": "A woman sitting on a bench."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "model": "microsoft/git-base-coco",
+  "checkpoint": "runs/yifan_git_base_all5_ep2/best_trainable.pt",
+  "device": "mps",
+  "dtype": "torch.float16",
+  "num_beams": 4,
+  "no_repeat_ngram_size": 3,
+  "bleu_signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "best_length_penalty": 0.6,
+  "best_raw_bleu_4": 32.6573,
+  "best_fmt_bleu_4": 36.7495,
+  "results": [
+    {
+      "length_penalty": 0.0,
+      "raw_bleu_4": 31.9938,
+      "fmt_bleu_4": 36.1613,
+      "raw_bp": 0.991,
+      "fmt_bp": 0.9912,
+      "mean_tokens_raw": 9.916,
+      "repeated_trigrams": 0,
+      "suspicious_oov_finals": 9,
+      "prefix_truncations": 0,
+      "seconds": 224.9,
+      "raw_precisions": [
+        76.38,
+        42.98,
+        24.51,
+        13.5
+      ],
+      "fmt_precisions": [
+        79.65,
+        48.31,
+        28.54,
+        16.13
+      ],
+      "prefix_truncation_examples": []
+    },
+    {
+      "length_penalty": 0.3,
+      "raw_bleu_4": 32.1508,
+      "fmt_bleu_4": 36.2918,
+      "raw_bp": 0.9924,
+      "fmt_bp": 0.9926,
+      "mean_tokens_raw": 10.01,
+      "repeated_trigrams": 0,
+      "suspicious_oov_finals": 9,
+      "prefix_truncations": 0,
+      "seconds": 257.3,
+      "raw_precisions": [
+        76.18,
+        42.93,
+        24.69,
+        13.64
+      ],
+      "fmt_precisions": [
+        79.42,
+        48.2,
+        28.71,
+        16.26
+      ],
+      "prefix_truncation_examples": []
+    },
+    {
+      "length_penalty": 0.6,
+      "raw_bleu_4": 32.6573,
+      "fmt_bleu_4": 36.7495,
+      "raw_bp": 1.0,
+      "fmt_bp": 1.0,
+      "mean_tokens_raw": 10.326,
+      "repeated_trigrams": 0,
+      "suspicious_oov_finals": 8,
+      "prefix_truncations": 0,
+      "seconds": 254.2,
+      "raw_precisions": [
+        75.83,
+        43.34,
+        25.05,
+        13.81
+      ],
+      "fmt_precisions": [
+        79.08,
+        48.4,
+        28.99,
+        16.43
+      ],
+      "prefix_truncation_examples": []
+    },
+    {
+      "length_penalty": 1.0,
+      "raw_bleu_4": 31.2099,
+      "fmt_bleu_4": 34.8638,
+      "raw_bp": 1.0,
+      "fmt_bp": 1.0,
+      "mean_tokens_raw": 11.476,
+      "repeated_trigrams": 0,
+      "suspicious_oov_finals": 11,
+      "prefix_truncations": 0,
+      "seconds": 269.5,
+      "raw_precisions": [
+        73.39,
+        41.85,
+        23.89,
+        12.93
+      ],
+      "fmt_precisions": [
+        76.75,
+        46.28,
+        27.5,
+        15.13
+      ],
+      "prefix_truncation_examples": []
+    }
+  ]
+}

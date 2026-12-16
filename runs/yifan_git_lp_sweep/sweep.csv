@@ -1,0 +1,5 @@
+length_penalty,raw_bleu_4,fmt_bleu_4,raw_bp,fmt_bp,mean_tokens_raw,repeated_trigrams,suspicious_oov_finals,prefix_truncations,seconds
+0.0,31.9938,36.1613,0.991,0.9912,9.916,0,9,0,224.9
+0.3,32.1508,36.2918,0.9924,0.9926,10.01,0,9,0,257.3
+0.6,32.6573,36.7495,1.0,1.0,10.326,0,8,0,254.2
+1.0,31.2099,34.8638,1.0,1.0,11.476,0,11,0,269.5
