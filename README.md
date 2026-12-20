@@ -1,14 +1,15 @@
 # 图像文字生成
 
-输入一张图片，生成一句英文描述。项目围绕“先理解微调，再用对照实验改进模型”展开，运行环境是 WSL Ubuntu、Python 3.11 和 RTX 5060 8 GB。
+输入一张图片，生成一句英文描述。**当前推荐 [Florence-2-large-ft（F20）](docs/FLORENCE_LARGE.md)**：用 7,090 张图片进行监督微调和句级强化学习，采用 3 束搜索，固定验证集 BLEU-4 为 **43.4309**，公开榜 **0.42991**。改用 5 束搜索后验证分升至 **44.1735**，公开榜反而降至 **0.42528**。两种分数的样本和量纲不同，私榜成绩未知。
 
 **BLIP 对照基准采用种子 42 的 A200 权重**（学习率 `1e-5`，训练 200 次参数更新，只更新文本解码器最后两层）。在此基础上比较解码、去重复、格式处理与冻结 CLIP 选句。
 
-**当前最终单模型：Florence-2-base-ft（末两层微调 + 纯 FP32 + 零均值 RLOO 序列对齐 + `beam=3, lp=0.8`）。** 仅微调解码器最后两层（`18.90M / 8.17%` 参数，推理零额外开销），500 张固定验证图 BLEU-4 从零样本 `31.18`、基础微调 `39.46` 进一步提升至 **`41.09`**（端到端无缓存直推 **`40.97`**；3 组独立种子 `42/43/44` 均胜出，无缓存直推均值 **`40.80 ± 0.33`**，测试集 0 重复 / 0 截断）。见 [Florence-2 单模型优化日志（F0–F6）](docs/YIFAN_FLORENCE_EXPERIMENTS.md) 与 [Florence 基础复现](docs/FLORENCE.md)。
+**仅用课程数据的对照：Florence-2-base-ft（F5b）。** 微调解码器末两层并进行 RLOO 序列对齐，固定验证集 BLEU-4 为 41.0938（无缓存直推 40.9669）。Large 方案同时改变了底座、训练数据和可训练参数，分差不能单独归因于模型规模。
 
 ## 从哪里开始
 
-- **最终交付与优化过程**：[Florence-2 单模型优化日志（F0–F6）](docs/YIFAN_FLORENCE_EXPERIMENTS.md) · [Florence 基础环境与复现](docs/FLORENCE.md)。
+- **最新方案**：[F20–F22 实验与复现](docs/FLORENCE_LARGE.md) · [Colab 笔记本](notebooks/) · [逐图预测与指标](runs/florence_large/)。
+- **课程数据对照**：[Florence-2 单模型优化日志（F0–F6）](docs/YIFAN_FLORENCE_EXPERIMENTS.md) · [Florence 基础环境与复现](docs/FLORENCE.md)。
 - **课程报告与参考文献**：[课程报告素材索引与学术参考文献](docs/REPORT_GUIDE.md)（按章节映射全部证据、图表与已核验论文）。
 - **跨代对照与复杂度权衡**：[精度与复杂度对照](docs/COMPLEXITY.md) · [BLIP/CLIP 实验](docs/EXPERIMENTS.md) · [LSTM / GIT / MBR 历史归档（Y0–Y5）](docs/YIFAN_EXPERIMENTS.md)。
 - **脚本与工程规范**：[代码导航](docs/CODE_MAP.md) · [原 BLIP 流程复现](docs/REPRODUCE.md) · [数据说明](data/README.md) · [协作约定](AGENTS.md)。
@@ -18,7 +19,11 @@ flowchart TD
     A[有标注图片：每图 5 条参考] --> B[按图片固定划分]
     B --> C[2000 张训练图片]
     B --> D[500 张验证图片]
-    C --> E[Florence：只微调解码器末两层]
+    C --> E[Florence Base：微调解码器末两层]
+    C --> M[Florence Large：微调末两层与视觉投影，再冻结投影进行 RLOO]
+    X[过滤后的外部训练图 5090 张] --> M
+    M --> G
+    M --> J
     C --> F[历史对照：BLIP-A200]
     E --> G[对验证图生成描述]
     F --> G
@@ -52,9 +57,11 @@ flowchart TD
 
 LSTM / GIT / MBR 历史对照详见本仓库已归档的 [Y0–Y5 实验日志](docs/YIFAN_EXPERIMENTS.md)；Florence-2 系统优化、消融与三种子复核详见 [F0–F6 实验日志](docs/YIFAN_FLORENCE_EXPERIMENTS.md)。比较模型大小、训练量和推理成本，见 [精度与复杂度对照](docs/COMPLEXITY.md)；更多基线、评分配置和结论边界见 [BLIP/CLIP 实验](docs/EXPERIMENTS.md) 与 [Florence 基础复现](docs/FLORENCE.md)。
 
-## 当前测试预测
+## 测试预测
 
-- **最终推荐提交（Exp F5b，预注册主种子 `seed=42`）**：[最终测试预测 CSV](runs/yifan_florence_final_submission/submission.csv)——由 `Florence-2-base-ft` RLOO 权重 + `beam=3, length_penalty=0.8` 端到端无缓存推理生成，500 条非空英文描述、`image_id,caption` 两列，ID 与顺序和官方样例逐行一致，测试集 **0 三词重复 / 0 相邻重复 / 0 半词截断**（配套核验指标见 [metrics.json](runs/yifan_florence_final_submission/metrics.json)）。`41.09 / 40.97` 为本地固定验证集 BLEU-4，非测试分。
+F20 使用 [独立导出笔记本](notebooks/Submission_Colab.ipynb) 和自行训练的 `F20_SAVE.zip` 生成预测。下列 CSV 是既有基线，**不是**公开榜 0.42991 的原文件。
+
+- **F5b（`seed=42`）**：[Base 测试预测 CSV](runs/yifan_florence_final_submission/submission.csv) · [核验指标](runs/yifan_florence_final_submission/metrics.json)。`41.09 / 40.97` 为本地固定验证集 BLEU-4，非测试分。
 - **历史对照提交保留**：[Florence 基础微调测试预测](runs/florence_last2_seed42/submission.csv)（验证 `39.46`）与 [原 BLIP-A200 提交文件](runs/blip_rerank_a200_no_repeat3/test_adjacent_merged/submission.csv)（验证原格式 `27.50`）保留供回溯对照。
 
 ## 仓库结构
@@ -65,6 +72,7 @@ LSTM / GIT / MBR 历史对照详见本仓库已归档的 [Y0–Y5 实验日志](
 ├── AGENTS.md              # agents 的项目规则
 ├── requirements.txt
 ├── docs/                  # 实验解释、运行步骤、代码导航
+├── notebooks/             # F20–F22 Colab 训练、验证和测试预测
 ├── *.py                   # 可直接运行、互相复用的实验脚本
 ├── data/                  # 图片、英文标注、提交样例与说明
 └── runs/                  # 固定划分、小型指标、预测和训练曲线
@@ -72,7 +80,7 @@ LSTM / GIT / MBR 历史对照详见本仓库已归档的 [Y0–Y5 实验日志](
 
 运行命令时将工作目录设为仓库根目录。源码保留现有导入关系；实验输出集中在 `runs/`。仓库包含一份约 416 MB 的解压数据。模型权重、重复 ZIP、缓存及额外错例拼图保存在本地。
 
-克隆后先按 [数据说明](data/README.md) 生成本地 ZIP，再运行现有脚本。已精简的文件和保留理由见 [文件整理说明](docs/REPOSITORY.md)。
+Large 笔记本会在 Colab 自动下载固定版本的数据。运行旧版脚本时先按 [数据说明](data/README.md) 生成本地 ZIP。已精简的文件和保留理由见 [文件整理说明](docs/REPOSITORY.md)。
 
 ## 来源与参考文献
 

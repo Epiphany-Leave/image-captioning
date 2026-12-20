@@ -1,6 +1,6 @@
 # 环境、数据与复现步骤
 
-本页只复现原 BLIP/CLIP 实验。当前方案请使用独立的 [Florence 复现环境和命令](FLORENCE.md)；若只需要成品，可直接下载 [Florence 测试预测 CSV](../runs/florence_last2_seed42/submission.csv)，无需重训。
+本页只复现原 BLIP/CLIP 实验。当前方案见 [Florence Large 的 Colab 步骤](FLORENCE_LARGE.md)，早期对照见 [Florence Base 环境和命令](FLORENCE.md)。
 
 ## 1. 已有 WSL 环境
 

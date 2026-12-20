@@ -1,0 +1,37 @@
+{
+ "reward": "corpus_loo_4contexts",
+ "anchor_sha": "5e07147bcfba7647942f53c21ef8eb20cd4bf48bf003f6a17a3391a7065779d7",
+ "run": "F22_v1",
+ "model": "florence-community/Florence-2-large-ft",
+ "revision": "26b734a54fdfbf9c398351eedfabb7f27fc470b7",
+ "course": "c5f4a8f003e6ce181709f4e558a34e1ce0dd7963",
+ "seed": 2026,
+ "split_and_labels": "364a76b08d699a37c9d15ffd11a24557df9a01c49c2c38de39cf839ad9429e45",
+ "beam": {
+  "num_beams": 5,
+  "do_sample": false,
+  "max_new_tokens": 32,
+  "length_penalty": 0.8,
+  "no_repeat_ngram_size": 3,
+  "early_stopping": true,
+  "use_cache": true
+ },
+ "train": 7090,
+ "validation": 500,
+ "external": 5090,
+ "mle": {
+  "images": 4,
+  "lr": 2e-05,
+  "smoothing": 0.1
+ },
+ "rloo": {
+  "images": 16,
+  "lr": 2e-06,
+  "K": 4,
+  "temperature": 0.6,
+  "top_p": 0.9,
+  "kl": 0.1,
+  "ce": 0.1
+ },
+ "transformers": "5.8.0"
+}

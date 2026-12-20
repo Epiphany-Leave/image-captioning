@@ -1,0 +1,35 @@
+{
+ "weights": "5e07147bcfba7647942f53c21ef8eb20cd4bf48bf003f6a17a3391a7065779d7",
+ "supervised": "6b93294402b9807a21088e089fc26d33043ffa44195a4ce19fa2d9fafe78915b",
+ "beam": {
+  "num_beams": 3,
+  "do_sample": false,
+  "max_new_tokens": 32,
+  "length_penalty": 0.8,
+  "no_repeat_ngram_size": 3,
+  "early_stopping": true,
+  "use_cache": true
+ },
+ "arms": {
+  "rloo": {},
+  "short": {
+   "length_penalty": 0.6
+  },
+  "long": {
+   "length_penalty": 1.0
+  },
+  "beam5": {
+   "num_beams": 5
+  },
+  "weights50": {},
+  "prob50": {
+   "use_cache": false
+  }
+ },
+ "gpu": "NVIDIA L4",
+ "dtype": "torch.bfloat16",
+ "batch": 8,
+ "torch": "2.14.1+cu130",
+ "transformers": "5.8.0",
+ "course": "c5f4a8f003e6ce181709f4e558a34e1ce0dd7963"
+}

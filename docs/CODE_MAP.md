@@ -1,6 +1,6 @@
 # 代码导航
 
-所有命令从仓库根目录执行。[当前 Florence 路线](FLORENCE.md)独立于历史 BLIP/CLIP 环境；若只复算 BLIP，见[原流程复现](REPRODUCE.md)。
+[当前 Large 路线](FLORENCE_LARGE.md)在独立的 Colab GPU 环境运行：[F20 训练](../notebooks/F20_Colab.ipynb)、[F21 解码](../notebooks/F21_Colab.ipynb)、[F22 集成](../notebooks/F22_Colab.ipynb)、[测试导出](../notebooks/Submission_Colab.ipynb)。下表是历史路线，从仓库根目录执行；[Base 环境](FLORENCE.md)与 [BLIP/CLIP 环境](REPRODUCE.md)分开。
 
 | 学习阶段 | 脚本 | 主要问题 |
 |---|---|---|

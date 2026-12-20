@@ -1,0 +1,38 @@
+{
+ "mle": {
+  "bleu": 42.37469114727445,
+  "raw": 42.37469114727445,
+  "precisions": [
+   84.00145772594752,
+   56.13472333600642,
+   34.73707664884135,
+   19.68405215646941
+  ],
+  "bp": 1.0,
+  "mean_length": 10.976,
+  "signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "sha256": "6b93294402b9807a21088e089fc26d33043ffa44195a4ce19fa2d9fafe78915b"
+ },
+ "rloo": {
+  "bleu": 43.43091537687139,
+  "raw": 43.43091537687139,
+  "precisions": [
+   84.31229478292595,
+   56.985146527499,
+   35.7429718875502,
+   20.718232044198896
+  ],
+  "bp": 1.0,
+  "mean_length": 10.964,
+  "signature": "nrefs:5|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "sha256": "5e07147bcfba7647942f53c21ef8eb20cd4bf48bf003f6a17a3391a7065779d7"
+ },
+ "delta": 1.0562242295969426,
+ "paired_95": [
+  0.08854504841800867,
+  1.9925149713813777
+ ],
+ "selected": "rloo.pt",
+ "gpu": "NVIDIA L4",
+ "torch": "2.14.1+cu130"
+}

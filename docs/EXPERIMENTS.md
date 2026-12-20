@@ -1,6 +1,6 @@
 # 实验结果与下一步
 
-当前最佳单模型为 [仅微调末两层的 Florence-2-base-ft](FLORENCE.md)（固定验证集 BLEU-4 39.4573）。下文保留原 BLIP/CLIP 实验。
+最新结果见 [Florence Large：F20–F22](FLORENCE_LARGE.md)，历史基线见 [Florence Base](FLORENCE.md)。下文保留原 BLIP/CLIP 实验。
 
 ## 推荐采用哪一版
 
