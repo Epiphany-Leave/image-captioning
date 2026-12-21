@@ -1,0 +1,2 @@
+# Preserve the exact bytes of the scored submission, including CRLF.
+/runs/florence_large/f23/submission.csv -text

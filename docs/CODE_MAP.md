@@ -1,6 +1,6 @@
 # 代码导航
 
-[当前 Large 路线](FLORENCE_LARGE.md)在独立的 Colab GPU 环境运行：[F20 训练](../notebooks/F20_Colab.ipynb)、[F21 解码](../notebooks/F21_Colab.ipynb)、[F22 集成](../notebooks/F22_Colab.ipynb)、[测试导出](../notebooks/Submission_Colab.ipynb)。下表是历史路线，从仓库根目录执行；[Base 环境](FLORENCE.md)与 [BLIP/CLIP 环境](REPRODUCE.md)分开。
+[当前 Large 路线](FLORENCE_LARGE.md)在独立的 Colab GPU 环境运行：[F20 训练](../notebooks/F20_Colab.ipynb) → [F23 双模型训练、验证与最终导出](../notebooks/F23_Colab.ipynb)。可选对照：[F21 解码](../notebooks/F21_Colab.ipynb)、[历史 F22 集成](../notebooks/F22_Colab.ipynb)、[单模型导出](../notebooks/Submission_Colab.ipynb)。下表是历史路线，从仓库根目录执行；[Base 环境](FLORENCE.md)与 [BLIP/CLIP 环境](REPRODUCE.md)分开。
 
 | 学习阶段 | 脚本 | 主要问题 |
 |---|---|---|

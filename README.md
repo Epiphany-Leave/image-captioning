@@ -1,6 +1,6 @@
 # 图像文字生成
 
-输入一张图片，生成一句英文描述。**当前推荐 [Florence-2-large-ft（F20）](docs/FLORENCE_LARGE.md)**：用 7,090 张图片进行监督微调和句级强化学习，采用 3 束搜索，固定验证集 BLEU-4 为 **43.4309**，公开榜 **0.42991**。改用 5 束搜索后验证分升至 **44.1735**，公开榜反而降至 **0.42528**。两种分数的样本和量纲不同，私榜成绩未知。
+输入一张图片，生成一句英文描述。**最终提交 [F23 Joint](runs/florence_large/f23/submission.csv) 的公开榜成绩为 0.44421**，比此前最高的 F20 提高 0.01430。两套独立训练的 Florence-2-large-ft 在同一前缀上联合预测下一个词，采用 5 束搜索。固定 500 张验证图的语料级 BLEU-4 为 **44.5526**。公开榜只覆盖部分测试图，私榜成绩与最终排名未知。
 
 **BLIP 对照基准采用种子 42 的 A200 权重**（学习率 `1e-5`，训练 200 次参数更新，只更新文本解码器最后两层）。在此基础上比较解码、去重复、格式处理与冻结 CLIP 选句。
 
@@ -8,7 +8,7 @@
 
 ## 从哪里开始
 
-- **最新方案**：[F20–F22 实验与复现](docs/FLORENCE_LARGE.md) · [Colab 笔记本](notebooks/) · [逐图预测与指标](runs/florence_large/)。
+- **最终方案**：[F20–F23 实验与复现](docs/FLORENCE_LARGE.md) · [F23 Colab 笔记本](notebooks/F23_Colab.ipynb) · [五路逐图预测与指标](runs/florence_large/f23/)。
 - **课程数据对照**：[Florence-2 单模型优化日志（F0–F6）](docs/YIFAN_FLORENCE_EXPERIMENTS.md) · [Florence 基础环境与复现](docs/FLORENCE.md)。
 - **课程报告与参考文献**：[课程报告素材索引与学术参考文献](docs/REPORT_GUIDE.md)（按章节映射全部证据、图表与已核验论文）。
 - **跨代对照与复杂度权衡**：[精度与复杂度对照](docs/COMPLEXITY.md) · [BLIP/CLIP 实验](docs/EXPERIMENTS.md) · [LSTM / GIT / MBR 历史归档（Y0–Y5）](docs/YIFAN_EXPERIMENTS.md)。
@@ -22,8 +22,9 @@ flowchart TD
     C --> E[Florence Base：微调解码器末两层]
     C --> M[Florence Large：微调末两层与视觉投影，再冻结投影进行 RLOO]
     X[过滤后的外部训练图 5090 张] --> M
-    M --> G
-    M --> J
+    M --> N[F23：句级与批量奖励模型逐词联合解码]
+    N --> G
+    N --> J
     C --> F[历史对照：BLIP-A200]
     E --> G[对验证图生成描述]
     F --> G
@@ -37,6 +38,16 @@ flowchart TD
 ```
 
 ## 固定验证集结果
+
+Large 方案在课程训练图之外增加了 5,090 张排重后的 Flickr8k 图片。以下为三次 Large 提交，均使用同一固定验证集；下方的历史基线只使用课程训练集微调。
+
+| 方案 | 验证 BLEU-4（0–100） | 公开榜（0–1） |
+|---|---:|---:|
+| F20 单模型，3 束 | 43.4309 | 0.42991 |
+| F21 同一模型，5 束 | 44.1735 | 0.42528 |
+| **F23 双模型联合，5 束** | **44.5526** | **0.44421** |
+
+### 课程数据基线
 
 同一批 500 张验证图，每图 5 条参考。BLEU-4 衡量词语片段与参考描述的匹配程度，**不是正确率**。原格式与统一首字母/句末标点分别报告，避免把格式增益算成模型改进。
 
@@ -59,7 +70,8 @@ LSTM / GIT / MBR 历史对照详见本仓库已归档的 [Y0–Y5 实验日志](
 
 ## 测试预测
 
-F20 使用 [独立导出笔记本](notebooks/Submission_Colab.ipynb) 和自行训练的 `F20_SAVE.zip` 生成预测。下列 CSV 是既有基线，**不是**公开榜 0.42991 的原文件。
+- **最终提交**：[F23 Joint 原始 CSV](runs/florence_large/f23/submission.csv) · [成绩与文件摘要](runs/florence_large/f23/metrics.json)。使用双模型的联合输出，不是 CLIP 辅助的逐图选句版本。
+- **F20 单模型对照**：[独立导出笔记本](notebooks/Submission_Colab.ipynb) 读取自行训练的 `F20_SAVE.zip`。
 
 - **F5b（`seed=42`）**：[Base 测试预测 CSV](runs/yifan_florence_final_submission/submission.csv) · [核验指标](runs/yifan_florence_final_submission/metrics.json)。`41.09 / 40.97` 为本地固定验证集 BLEU-4，非测试分。
 - **历史对照提交保留**：[Florence 基础微调测试预测](runs/florence_last2_seed42/submission.csv)（验证 `39.46`）与 [原 BLIP-A200 提交文件](runs/blip_rerank_a200_no_repeat3/test_adjacent_merged/submission.csv)（验证原格式 `27.50`）保留供回溯对照。
@@ -72,7 +84,7 @@ F20 使用 [独立导出笔记本](notebooks/Submission_Colab.ipynb) 和自行�
 ├── AGENTS.md              # agents 的项目规则
 ├── requirements.txt
 ├── docs/                  # 实验解释、运行步骤、代码导航
-├── notebooks/             # F20–F22 Colab 训练、验证和测试预测
+├── notebooks/             # F20–F23 Colab 训练、验证和测试预测
 ├── *.py                   # 可直接运行、互相复用的实验脚本
 ├── data/                  # 图片、英文标注、提交样例与说明
 └── runs/                  # 固定划分、小型指标、预测和训练曲线

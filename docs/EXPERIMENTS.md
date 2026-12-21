@@ -1,6 +1,6 @@
 # 实验结果与下一步
 
-最新结果见 [Florence Large：F20–F22](FLORENCE_LARGE.md)，历史基线见 [Florence Base](FLORENCE.md)。下文保留原 BLIP/CLIP 实验。
+最新结果见 [Florence Large：F20–F23](FLORENCE_LARGE.md)，历史基线见 [Florence Base](FLORENCE.md)。下文保留原 BLIP/CLIP 实验。
 
 ## 推荐采用哪一版
 
